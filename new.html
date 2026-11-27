@@ -437,3 +437,830 @@
 </body>
 
 </html>
+
+<!-- 2. Two Systems of Care -->
+    <section id="systems" class="py-20 sm:py-28 bg-white border-t border-zinc-200/70 scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+        <div class="gsap-header max-w-2xl mb-12">
+          <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-zinc-950 leading-[1.08]">
+            Two systems of care. One standard of quality.
+          </h2>
+        </div>
+
+        <div class="gsap-card-grid grid grid-cols-1 lg:grid-cols-2 gap-7">
+
+          <!-- Allopathy Visual Card -->
+          <article class="gsap-card group relative h-[430px] sm:h-[490px] rounded-3xl overflow-hidden bg-zinc-200 border border-zinc-200">
+            <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=1000&q=80"
+              alt="Allopathy tablets and capsules blister pack"
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+
+            <div class="relative z-10 h-full p-7 sm:p-9 flex flex-col justify-end text-white">
+              <h3 class="font-display text-3xl sm:text-4xl font-semibold mb-2">Allopathy</h3>
+              <p class="text-sm sm:text-base text-white/90 max-w-md leading-relaxed mb-5">
+                Reliable formulations for everyday health needs, made to consistent quality standards.
+              </p>
+              <a href="#products" onclick="filterProducts('Allopathy')"
+                class="self-start inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-white border-b border-white/80 pb-1.5 hover:border-white">
+                <span>VIEW ALLOPATHY PRODUCTS</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Ayurveda Visual Card -->
+          <article class="gsap-card group relative h-[430px] sm:h-[490px] rounded-3xl overflow-hidden bg-amber-100 border border-zinc-200">
+            <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1000&q=80"
+              alt="Ayurveda herbs and brass mortar"
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+
+            <div class="relative z-10 h-full p-7 sm:p-9 flex flex-col justify-end text-white">
+              <h3 class="font-display text-3xl sm:text-4xl font-semibold mb-2">Ayurveda</h3>
+              <p class="text-sm sm:text-base text-white/90 max-w-md leading-relaxed mb-5">
+                Time-tested herbal formulations standardized for purity, potency, and everyday wellness.
+              </p>
+              <a href="#products" onclick="filterProducts('Ayurveda')"
+                class="self-start inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-white border-b border-white/80 pb-1.5 hover:border-white">
+                <span>VIEW AYURVEDA PRODUCTS</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Featured Products (Deep Forest Green Section) -->
+    <section id="products" class="py-20 sm:py-28 bg-[#246B5A] text-white scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+        <div class="gsap-header flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <h2 class="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-white">
+              Featured products
+            </h2>
+            <p class="text-base text-white/85 mt-2">
+              A selection from our Allopathy and Ayurveda range.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="filterProducts('All')" data-filter="All"
+              class="prod-filter active px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-white text-[#246B5A] transition-colors cursor-pointer">
+              All
+            </button>
+            <button type="button" onclick="filterProducts('Allopathy')" data-filter="Allopathy"
+              class="prod-filter px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-white/15 text-white hover:bg-white/25 transition-colors cursor-pointer">
+              Allopathy
+            </button>
+            <button type="button" onclick="filterProducts('Ayurveda')" data-filter="Ayurveda"
+              class="prod-filter px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-white/15 text-white hover:bg-white/25 transition-colors cursor-pointer">
+              Ayurveda
+            </button>
+          </div>
+        </div>
+
+        <div class="gsap-card-grid flex lg:grid lg:grid-cols-4 gap-6 overflow-x-auto no-scrollbar pb-4 snap-x snap-mandatory">
+
+          <!-- Product 1 -->
+          <article data-category="Allopathy" class="gsap-card product-item min-w-[285px] sm:min-w-[310px] lg:min-w-0 snap-start flex flex-col justify-between">
+            <div>
+              <div class="h-64 rounded-2xl bg-[#F4F5F4] p-4 flex flex-col justify-between mb-5">
+                <span class="self-start px-3 py-1 rounded-full bg-[#246B5A] text-white text-[10px] font-bold uppercase tracking-wider">
+                  ALLOPATHY
+                </span>
+                <div class="my-auto mx-auto w-40 bg-white rounded-xl shadow-sm border border-zinc-200 p-3.5 text-zinc-900">
+                  <span class="inline-block px-2 py-0.5 rounded bg-[#246B5A] text-white text-[10px] font-bold">Ozora</span>
+                  <div class="font-display font-semibold text-base leading-tight mt-2">Paracetamol 650mg</div>
+                  <div class="text-[9px] text-zinc-500 uppercase mt-1">Analgesic &amp; Antipyretic</div>
+                  <div class="text-[10px] font-semibold text-[#246B5A] mt-2">10 Tablets</div>
+                </div>
+              </div>
+
+              <h3 class="font-display text-lg font-semibold text-white">
+                Ozora Paracetamol 650mg Tablets
+              </h3>
+              <p class="text-xs text-white/80 mt-1 mb-4">Tablet &bull; 10 x 15 Tablets</p>
+            </div>
+
+            <div class="space-y-4">
+              <button type="button"
+                onclick="openProductModal('Ozora Paracetamol 650mg Tablets', 'ALLOPATHY', 'Tablet · 10 x 15 Tablets', 'Analgesic and antipyretic formulation manufactured under strict WHO-GMP protocols for fast, dependable relief.')"
+                class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-white border-b border-white/70 pb-1 hover:border-white cursor-pointer">
+                <span>VIEW DETAILS</span>
+                <span>&rarr;</span>
+              </button>
+
+              <button type="button"
+                onclick="addToRequirement('Ozora Paracetamol 650mg Tablets (10 x 15 Tablets)')"
+                class="w-full py-3 px-4 rounded-xl border border-white/30 hover:bg-white hover:text-[#246B5A] text-xs font-semibold text-white transition-colors cursor-pointer">
+                + Add to Requirement
+              </button>
+            </div>
+          </article>
+
+          <!-- Product 2 -->
+          <article data-category="Allopathy" class="gsap-card product-item min-w-[285px] sm:min-w-[310px] lg:min-w-0 snap-start flex flex-col justify-between">
+            <div>
+              <div class="h-64 rounded-2xl bg-[#F4F5F4] p-4 flex flex-col justify-between mb-5">
+                <span class="self-start px-3 py-1 rounded-full bg-[#246B5A] text-white text-[10px] font-bold uppercase tracking-wider">
+                  ALLOPATHY
+                </span>
+                <div class="my-auto mx-auto w-36 bg-gradient-to-b from-white via-white to-[#8B2323] rounded-xl shadow-sm border border-zinc-200 p-3.5">
+                  <span class="inline-block px-2 py-0.5 rounded bg-[#246B5A] text-white text-[10px] font-bold">Ozora</span>
+                  <div class="font-display font-semibold text-base text-zinc-900 mt-1.5">Zylife</div>
+                  <div class="text-[9px] text-white font-semibold uppercase mt-3">Cough Expectorant &bull; 100ml</div>
+                </div>
+              </div>
+
+              <h3 class="font-display text-lg font-semibold text-white">
+                Ozora Zylife Cough Syrup
+              </h3>
+              <p class="text-xs text-white/80 mt-1 mb-4">Syrup &bull; 100 ml</p>
+            </div>
+
+            <div class="space-y-4">
+              <button type="button"
+                onclick="openProductModal('Ozora Zylife Cough Syrup', 'ALLOPATHY', 'Syrup · 100 ml', 'Soothing expectorant syrup formulated for effective relief from chest congestion and productive cough.')"
+                class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-white border-b border-white/70 pb-1 hover:border-white cursor-pointer">
+                <span>VIEW DETAILS</span>
+                <span>&rarr;</span>
+              </button>
+
+              <button type="button"
+                onclick="addToRequirement('Ozora Zylife Cough Syrup (100 ml)')"
+                class="w-full py-3 px-4 rounded-xl border border-white/30 hover:bg-white hover:text-[#246B5A] text-xs font-semibold text-white transition-colors cursor-pointer">
+                + Add to Requirement
+              </button>
+            </div>
+          </article>
+
+          <!-- Product 3 -->
+          <article data-category="Ayurveda" class="gsap-card product-item min-w-[285px] sm:min-w-[310px] lg:min-w-0 snap-start flex flex-col justify-between">
+            <div>
+              <div class="h-64 rounded-2xl bg-[#F4F5F4] p-4 flex flex-col justify-between mb-5">
+                <span class="self-start px-3 py-1 rounded-full bg-[#f38021] text-white text-[10px] font-bold uppercase tracking-wider">
+                  AYURVEDA
+                </span>
+                <div class="my-auto mx-auto w-40 bg-white rounded-xl shadow-sm border border-amber-200 p-3.5 text-zinc-900">
+                  <span class="inline-block px-2 py-0.5 rounded bg-[#f38021] text-white text-[10px] font-bold">Ozora</span>
+                  <div class="font-display font-semibold text-base leading-tight mt-2">Ashwagandha 500mg</div>
+                  <div class="text-[9px] text-amber-800 uppercase mt-1">Standardized Root Extract</div>
+                  <div class="text-[10px] font-semibold text-amber-700 mt-2">60 Capsules</div>
+                </div>
+              </div>
+
+              <h3 class="font-display text-lg font-semibold text-white">
+                Ozora Ashwagandha Vitality Capsules
+              </h3>
+              <p class="text-xs text-white/80 mt-1 mb-4">Capsule &bull; 60 Veg Capsules</p>
+            </div>
+
+            <div class="space-y-4">
+              <button type="button"
+                onclick="openProductModal('Ozora Ashwagandha Vitality Capsules', 'AYURVEDA', 'Capsule · 60 Veg Capsules', 'Pure standardized Ashwagandha root extract tested for active withanolides, vitality, and daily stress support.')"
+                class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-white border-b border-white/70 pb-1 hover:border-white cursor-pointer">
+                <span>VIEW DETAILS</span>
+                <span>&rarr;</span>
+              </button>
+
+              <button type="button"
+                onclick="addToRequirement('Ozora Ashwagandha Vitality Capsules (60 Caps)')"
+                class="w-full py-3 px-4 rounded-xl border border-white/30 hover:bg-white hover:text-[#246B5A] text-xs font-semibold text-white transition-colors cursor-pointer">
+                + Add to Requirement
+              </button>
+            </div>
+          </article>
+
+          <!-- Product 4 -->
+          <article data-category="Ayurveda" class="gsap-card product-item min-w-[285px] sm:min-w-[310px] lg:min-w-0 snap-start flex flex-col justify-between">
+            <div>
+              <div class="h-64 rounded-2xl bg-[#F4F5F4] p-4 flex flex-col justify-between mb-5">
+                <span class="self-start px-3 py-1 rounded-full bg-[#f38021] text-white text-[10px] font-bold uppercase tracking-wider">
+                  AYURVEDA
+                </span>
+                <div class="my-auto mx-auto w-40 bg-white rounded-xl shadow-sm border border-amber-200 p-3.5 text-zinc-900">
+                  <span class="inline-block px-2 py-0.5 rounded bg-[#f38021] text-white text-[10px] font-bold">Ozora</span>
+                  <div class="font-display font-semibold text-base leading-tight mt-2">Tulsi &amp; Giloy Drops</div>
+                  <div class="text-[9px] text-amber-800 uppercase mt-1">Herbal Immunity Blend</div>
+                  <div class="text-[10px] font-semibold text-amber-700 mt-2">30 ml</div>
+                </div>
+              </div>
+
+              <h3 class="font-display text-lg font-semibold text-white">
+                Ozora Tulsi &amp; Giloy Immunity Drops
+              </h3>
+              <p class="text-xs text-white/80 mt-1 mb-4">Liquid &bull; 30 ml</p>
+            </div>
+
+            <div class="space-y-4">
+              <button type="button"
+                onclick="openProductModal('Ozora Tulsi & Giloy Immunity Drops', 'AYURVEDA', 'Liquid · 30 ml', 'Concentrated Pancha Tulsi and Giloy herbal drops crafted to support respiratory and immune resilience.')"
+                class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-white border-b border-white/70 pb-1 hover:border-white cursor-pointer">
+                <span>VIEW DETAILS</span>
+                <span>&rarr;</span>
+              </button>
+
+              <button type="button"
+                onclick="addToRequirement('Ozora Tulsi & Giloy Immunity Drops (30 ml)')"
+                class="w-full py-3 px-4 rounded-xl border border-white/30 hover:bg-white hover:text-[#246B5A] text-xs font-semibold text-white transition-colors cursor-pointer">
+                + Add to Requirement
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Why Choose Ozora Zylife -->
+    <section id="why-ozora" class="py-20 sm:py-28 bg-white scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+        <div class="gsap-header pb-10 border-b border-zinc-200 mb-12">
+          <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-zinc-950 leading-[1.08]">
+            Why choose Ozora Zylife
+          </h2>
+        </div>
+
+        <div class="space-y-16">
+
+          <!-- Item 01 -->
+          <div class="gsap-card grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pb-14 border-b border-zinc-200">
+            <div class="lg:col-span-2 font-mono text-xs font-semibold tracking-widest text-zinc-500 pt-2">
+              01
+            </div>
+            <div class="lg:col-span-4">
+              <h3 class="font-display text-2xl sm:text-3xl font-semibold text-zinc-950 mb-3">
+                Quality first
+              </h3>
+              <p class="text-base text-zinc-600 leading-relaxed">
+                Every product follows a defined process from sourcing to packaging.
+              </p>
+            </div>
+            <div class="lg:col-span-6">
+              <div class="h-64 sm:h-72 rounded-2xl overflow-hidden bg-zinc-100 border border-zinc-200">
+                <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1000&q=80"
+                  alt="Pharmaceutical quality control laboratory testing"
+                  class="w-full h-full object-cover" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 02 -->
+          <div class="gsap-card grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-2 font-mono text-xs font-semibold tracking-widest text-zinc-500 pt-2">
+              02
+            </div>
+            <div class="lg:col-span-4">
+              <h3 class="font-display text-2xl sm:text-3xl font-semibold text-zinc-950 mb-3">
+                Licensed and certified
+              </h3>
+              <p class="text-base text-zinc-600 leading-relaxed">
+                Our certifications and licences are published openly for you to review.
+              </p>
+            </div>
+            <div class="lg:col-span-6">
+              <div class="h-64 sm:h-72 rounded-2xl overflow-hidden bg-zinc-100 border border-zinc-200">
+                <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=80"
+                  alt="Sterile pharmaceutical manufacturing facility"
+                  class="w-full h-full object-cover" />
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Certified. Licensed. Transparent. Banner -->
+    <section id="certifications" class="relative py-24 sm:py-32 bg-zinc-900 text-white overflow-hidden scroll-mt-20">
+      <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1400&q=80"
+        alt="Certified pharmaceutical production line"
+        class="absolute inset-0 w-full h-full object-cover opacity-55" />
+      <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/30"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="gsap-header max-w-xl">
+          <h2 class="font-display text-4xl sm:text-6xl font-semibold tracking-tight text-white leading-[1.06] mb-5">
+            Certified.<br />
+            Licensed.<br />
+            Transparent.
+          </h2>
+          <p class="text-base sm:text-lg text-white/90 leading-relaxed mb-8">
+            We believe trust should be visible. View our certifications and licences in full.
+          </p>
+          <button type="button" onclick="openCertModal()"
+            class="inline-flex items-center gap-3 px-7 py-4 rounded-full bg-white hover:bg-zinc-100 text-zinc-950 text-sm font-semibold transition-colors cursor-pointer">
+            <span>View Certifications</span>
+            <span>&rarr;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Have a Question About Our Products? (Vibrant Orange CTA Block) -->
+    <section id="contact" class="py-20 sm:py-28 bg-[#F38021] text-zinc-950 scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="gsap-header max-w-xl">
+          <h2 class="font-display text-4xl sm:text-6xl font-semibold tracking-tight text-zinc-950 leading-[1.06] mb-5">
+            Have a question about our products?
+          </h2>
+          <p class="text-base sm:text-lg text-zinc-950/85 leading-relaxed mb-9">
+            Whether you are a customer or a pharmacy, our team is ready to help.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <button type="button" onclick="openEnquiryModal()"
+              class="inline-flex items-center gap-3 px-7 py-4 rounded-full bg-zinc-950 hover:bg-zinc-900 text-white text-sm font-semibold transition-colors cursor-pointer">
+              <span>Contact Us</span>
+              <span>&rarr;</span>
+            </button>
+
+            <a href="https://wa.me/918686812738?text=Hello%20Ozora%20Zylife%2C%20I%20have%20a%20question%20about%20your%20products."
+              target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-3 px-7 py-4 rounded-full border border-zinc-950/60 hover:bg-zinc-950/10 text-zinc-950 text-sm font-semibold transition-colors">
+              <span>Chat on WhatsApp</span>
+              <span>&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 7. Deep Forest Green Footer with Top Z-Logo Crest -->
+  <footer class="bg-[#FAF9F6] pt-12">
+    <div class="bg-[#12382F] text-white rounded-t-[2.25rem] relative pt-16 pb-10 px-5 sm:px-8">
+
+      <!-- Centered Overlapping Z Logo Emblem -->
+      <div class="absolute -top-7 left-1/2 -translate-x-1/2 w-14 h-14 rounded-2xl bg-[#12382F] border-4 border-[#FAF9F6] flex items-center justify-center shadow-md">
+        <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M8 10H28L10 26H28" stroke="#34D399" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="18" y1="4" x2="18" y2="32" stroke="#f38021" stroke-width="2.6" stroke-linecap="round" />
+          <circle cx="18" cy="4" r="2.2" fill="#f38021" />
+        </svg>
+      </div>
+
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-12">
+          <div class="font-display font-bold text-2xl tracking-wider text-white">OZORA ZYLIFE</div>
+          <p class="italic text-sm text-white/80 mt-1">Care, made with integrity.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+
+          <!-- Contact Us -->
+          <div class="lg:col-span-5 space-y-4 text-sm">
+            <h3 class="font-display font-semibold text-base text-white">Contact Us</h3>
+
+            <div class="flex items-start gap-3 text-white/85">
+              <span class="w-7 h-7 rounded-full bg-white/10 text-emerald-300 flex items-center justify-center shrink-0 mt-0.5">&#9906;</span>
+              <p class="leading-relaxed">
+                Nagal Pudur 3rd Street, Mendonsa Colony,<br />
+                Dindigul, Tamil Nadu 624003, India
+              </p>
+            </div>
+
+            <div class="flex items-center gap-3 text-white/85">
+              <span class="w-7 h-7 rounded-full bg-white/10 text-emerald-300 flex items-center justify-center shrink-0">&#9742;</span>
+              <a href="tel:+918686812738" class="hover:text-emerald-300 transition-colors">+91 8686812738</a>
+            </div>
+
+            <div class="flex items-center gap-3 text-white/85">
+              <span class="w-7 h-7 rounded-full bg-white/10 text-emerald-300 flex items-center justify-center shrink-0">&#9993;</span>
+              <a href="mailto:Ozorazylife@info.com" class="hover:text-emerald-300 transition-colors">Ozorazylife@info.com</a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="lg:col-span-7">
+            <h3 class="font-display font-semibold text-base text-white mb-4">Quick Links</h3>
+            <div class="grid grid-cols-2 gap-y-3 gap-x-6 text-sm text-white/85">
+              <a href="#why-ozora" class="hover:text-emerald-300 transition-colors">About Us</a>
+              <a href="#why-ozora" class="hover:text-emerald-300 transition-colors">Quality &amp; Mfg</a>
+              <a href="#products" class="hover:text-emerald-300 transition-colors">Our Products</a>
+              <a href="#certifications" class="hover:text-emerald-300 transition-colors">Certifications</a>
+              <a href="#products" onclick="filterProducts('Allopathy')" class="hover:text-emerald-300 transition-colors">Allopathy</a>
+              <a href="#contact" class="hover:text-emerald-300 transition-colors">Contact</a>
+              <a href="#products" onclick="filterProducts('Ayurveda')" class="hover:text-emerald-300 transition-colors">Ayurveda</a>
+              <a href="https://wa.me/918686812738" target="_blank" rel="noopener noreferrer" class="text-emerald-400 font-medium hover:underline">WhatsApp Support</a>
+              <a href="#products" class="hover:text-emerald-300 transition-colors">Personal Care</a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Compliance Checkmarks -->
+        <div class="py-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-white/90">
+          <span><strong class="text-emerald-400">&check;</strong> WHO-GMP Certified</span>
+          <span class="text-white/30">&bull;</span>
+          <span><strong class="text-emerald-400">&check;</strong> ISO 9001:2015</span>
+          <span class="text-white/30">&bull;</span>
+          <span><strong class="text-emerald-400">&check;</strong> ISO 14001:2015</span>
+          <span class="text-white/30">&bull;</span>
+          <span><strong class="text-emerald-400">&check;</strong> GLP Compliant</span>
+        </div>
+
+        <!-- Bottom White Rounded Pill Card -->
+        <div class="bg-[#FAF9F6] text-zinc-800 rounded-2xl px-5 py-4 text-center text-xs space-y-2">
+          <div class="flex flex-wrap items-center justify-center gap-3 font-medium">
+            <a href="#home" class="hover:text-[#277161]">Privacy Policy</a>
+            <span>&bull;</span>
+            <a href="#home" class="hover:text-[#277161]">Terms of Use</a>
+            <span>&bull;</span>
+            <a href="#home" class="hover:text-[#277161]">Medical Disclaimer</a>
+          </div>
+          <p class="text-zinc-500">&copy; 2026 Ozora Zylife&reg;</p>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Floating Orange WhatsApp Button -->
+  <a href="https://wa.me/918686812738?text=Hello%20Ozora%20Zylife%2C%20I%20would%20like%20to%20enquire."
+    target="_blank" rel="noopener noreferrer"
+    aria-label="Chat on WhatsApp"
+    class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-[#f38021] hover:bg-orange-600 text-zinc-950 flex items-center justify-center shadow-lg transition-transform hover:scale-105">
+    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+    </svg>
+  </a>
+
+  <!-- Product Details Modal -->
+  <div id="product-modal" class="fixed inset-0 z-[90] bg-black/60 backdrop-blur-xs hidden items-center justify-center p-5">
+    <div class="bg-white text-zinc-900 max-w-md w-full rounded-3xl p-7 relative shadow-2xl">
+      <button type="button" onclick="closeModal('product-modal')"
+        class="absolute top-5 right-5 w-9 h-9 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center font-bold cursor-pointer">
+        &times;
+      </button>
+      <span id="modal-badge" class="inline-block px-3 py-1 rounded-full bg-[#246B5A] text-white text-[10px] font-bold uppercase mb-3">ALLOPATHY</span>
+      <h3 id="modal-title" class="font-display text-2xl font-semibold text-zinc-950">Product Name</h3>
+      <p id="modal-pack" class="text-xs text-zinc-500 mt-1 mb-4">Pack Info</p>
+      <p id="modal-desc" class="text-sm text-zinc-600 leading-relaxed mb-6">Description</p>
+      <button type="button" id="modal-add-btn"
+        class="w-full py-3.5 rounded-full bg-[#246B5A] hover:bg-[#1b5245] text-white text-sm font-semibold cursor-pointer">
+        + Add to Requirement
+      </button>
+    </div>
+  </div>
+
+  <!-- Certifications Modal -->
+  <div id="cert-modal" class="fixed inset-0 z-[90] bg-black/60 backdrop-blur-xs hidden items-center justify-center p-5">
+    <div class="bg-white text-zinc-900 max-w-lg w-full rounded-3xl p-7 relative shadow-2xl">
+      <button type="button" onclick="closeModal('cert-modal')"
+        class="absolute top-5 right-5 w-9 h-9 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center font-bold cursor-pointer">
+        &times;
+      </button>
+      <span class="text-xs font-semibold uppercase tracking-widest text-[#246B5A]">Regulatory Compliance</span>
+      <h3 class="font-display text-2xl font-semibold text-zinc-950 mt-1 mb-4">Certifications &amp; Licences</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm mb-6">
+        <div class="p-4 rounded-2xl bg-[#FAF9F6] border border-zinc-200">
+          <div class="font-bold text-[#246B5A]">&check; WHO-GMP Certified</div>
+          <p class="text-xs text-zinc-600 mt-1">Good Manufacturing Practice audited production.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-[#FAF9F6] border border-zinc-200">
+          <div class="font-bold text-[#246B5A]">&check; ISO 9001:2015</div>
+          <p class="text-xs text-zinc-600 mt-1">Certified Quality Management System.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-[#FAF9F6] border border-zinc-200">
+          <div class="font-bold text-[#246B5A]">&check; ISO 14001:2015</div>
+          <p class="text-xs text-zinc-600 mt-1">Environmental Management Compliance.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-[#FAF9F6] border border-zinc-200">
+          <div class="font-bold text-[#246B5A]">&check; GLP Compliant</div>
+          <p class="text-xs text-zinc-600 mt-1">Good Laboratory Practice batch testing.</p>
+        </div>
+      </div>
+      <a href="https://wa.me/918686812738?text=Hello%20Ozora%20Zylife%2C%20please%20share%20your%20certification%20documents."
+        target="_blank" rel="noopener noreferrer"
+        class="w-full inline-flex items-center justify-center py-3.5 rounded-full bg-[#246B5A] text-white text-sm font-semibold">
+        Request Official Copies on WhatsApp &rarr;
+      </a>
+    </div>
+  </div>
+
+  <!-- Requirement List & Enquiry Modal -->
+  <div id="req-modal" class="fixed inset-0 z-[90] bg-black/60 backdrop-blur-xs hidden items-center justify-center p-5">
+    <div class="bg-white text-zinc-900 max-w-md w-full rounded-3xl p-7 relative shadow-2xl">
+      <button type="button" onclick="closeModal('req-modal')"
+        class="absolute top-5 right-5 w-9 h-9 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center font-bold cursor-pointer">
+        &times;
+      </button>
+      <h3 class="font-display text-2xl font-semibold text-zinc-950">Send an Enquiry</h3>
+      <p class="text-xs text-zinc-500 mt-1 mb-4">Selected products are automatically attached below.</p>
+
+      <ul id="req-items-list" class="space-y-2 max-h-36 overflow-y-auto mb-4 text-xs"></ul>
+
+      <form onsubmit="event.preventDefault(); document.getElementById('modal-sent').classList.remove('hidden'); this.reset();" class="space-y-3">
+        <input type="text" required placeholder="Your Name / Pharmacy"
+          class="w-full px-4 py-3 rounded-xl bg-[#FAF9F6] border border-zinc-300 text-sm focus:outline-none focus:border-[#246B5A]" />
+        <input type="tel" required placeholder="Phone / WhatsApp Number"
+          class="w-full px-4 py-3 rounded-xl bg-[#FAF9F6] border border-zinc-300 text-sm focus:outline-none focus:border-[#246B5A]" />
+        <textarea id="req-message-box" rows="3" required placeholder="Write your enquiry..."
+          class="w-full px-4 py-3 rounded-xl bg-[#FAF9F6] border border-zinc-300 text-sm focus:outline-none focus:border-[#246B5A]"></textarea>
+        <div class="flex gap-2.5 pt-1">
+          <button type="submit"
+            class="flex-1 py-3.5 rounded-full bg-[#246B5A] hover:bg-[#1b5245] text-white text-xs font-semibold uppercase tracking-wider cursor-pointer">
+            Submit Enquiry
+          </button>
+          <a id="req-wa-link" href="https://wa.me/918686812738" target="_blank" rel="noopener noreferrer"
+            class="flex-1 inline-flex items-center justify-center py-3.5 rounded-full bg-[#f38021] text-zinc-950 text-xs font-semibold uppercase tracking-wider">
+            WhatsApp &rarr;
+          </a>
+        </div>
+        <p id="modal-sent" class="hidden text-xs font-medium text-[#246B5A] bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+          Thank you! Our team will contact you shortly.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import Lenis from 'lenis';
+    import { gsap, ScrollTrigger, reduced } from './motion.js';
+    import { createHero } from './hero3d.js';
+
+    const track = document.getElementById('home');
+    const viewport = document.getElementById('hero-viewport');
+    const canvas = document.getElementById('hero-canvas');
+
+    const hero3d = createHero(canvas, viewport);
+    const { S } = hero3d;
+
+    const applyResponsiveOffset = () => {
+      const desktop = window.innerWidth >= 1024;
+      S.shiftX = desktop ? 1.35 : 0;
+      S.shiftY = desktop ? 0 : 0.72;
+    };
+    applyResponsiveOffset();
+    window.addEventListener('resize', applyResponsiveOffset);
+
+    let lenis = null;
+    if (!reduced) {
+      lenis = new Lenis({
+        duration: 1.25,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        touchMultiplier: 1.5,
+      });
+
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((time) => {
+        lenis.raf(time * 1000);
+      });
+      gsap.ticker.lagSmoothing(0);
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener('click', (e) => {
+        const targetId = anchor.getAttribute('href');
+        if (!targetId || targetId === '#') return;
+        const targetEl = document.querySelector(targetId);
+        if (targetEl) {
+          e.preventDefault();
+          if (lenis) {
+            lenis.scrollTo(targetEl, { offset: 0, duration: 1.3 });
+          } else {
+            targetEl.scrollIntoView({ behavior: 'auto' });
+          }
+        }
+      });
+    });
+
+    gsap.to('#scroll-progress', {
+      scaleX: 1,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: document.body,
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: 0.2,
+      },
+    });
+
+    ScrollTrigger.create({
+      start: 40,
+      onEnter: () => document.getElementById('site-header')?.classList.add('shadow-sm'),
+      onLeaveBack: () => document.getElementById('site-header')?.classList.remove('shadow-sm'),
+    });
+
+    if (reduced) {
+      S.intro = 1;
+    } else {
+      const introTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+      introTl
+        .from('.nav-item', {
+          y: -16,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.06,
+          clearProps: 'transform,opacity',
+        })
+        .fromTo(
+          S,
+          { intro: 0.02 },
+          { intro: 1, duration: 1.35, ease: 'expo.out' },
+          0.1
+        )
+        .from(
+          '.hero-stagger',
+          {
+            y: 34,
+            opacity: 0,
+            duration: 0.9,
+            stagger: 0.1,
+            clearProps: 'transform',
+          },
+          0.2
+        )
+        .from(
+          '#scroll-cue',
+          {
+            opacity: 0,
+            y: 12,
+            duration: 0.6,
+          },
+          0.75
+        );
+
+      gsap.to('#scroll-dot', {
+        y: 12,
+        opacity: 0.2,
+        duration: 1.1,
+        repeat: -1,
+        yoyo: true,
+        ease: 'power1.inOut',
+      });
+    }
+
+    const heroScrubTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: track,
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: 1.15,
+      },
+    });
+
+    heroScrubTl
+      .to('#scroll-cue', { autoAlpha: 0, y: 10, duration: 0.25 }, 0)
+      .to(S, { spin: Math.PI * 0.75, open: 1, burst: 1, duration: 1, ease: 'power2.inOut' }, 0)
+      .to('#hero-copy-1', { autoAlpha: 0, y: -32, duration: 0.45, ease: 'power2.in' }, 0.12)
+      .to(S, { hide: 1, helix: 1, hz: -0.22, camZ: 8.2, duration: 1.2, ease: 'power2.inOut' }, 0.85)
+      .to('#hero-copy-2', { autoAlpha: 1, y: 0, duration: 0.65, ease: 'power3.out' }, 1.2);
+
+    if (!reduced) {
+      gsap.utils.toArray('.gsap-header').forEach((header) => {
+        gsap.from(header.children, {
+          y: 32,
+          opacity: 0,
+          duration: 0.85,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: header,
+            start: 'top 84%',
+            once: true,
+          },
+        });
+      });
+
+      gsap.utils.toArray('.gsap-card-grid').forEach((grid) => {
+        const cards = grid.querySelectorAll('.gsap-card');
+        gsap.from(cards, {
+          y: 44,
+          scale: 0.97,
+          opacity: 0,
+          duration: 0.85,
+          stagger: 0.12,
+          ease: 'power3.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: grid,
+            start: 'top 82%',
+            once: true,
+          },
+        });
+      });
+    }
+
+    // Full-Screen Forest Green Menu Drawer
+    const menuDrawer = document.getElementById('menu-drawer');
+    document.getElementById('open-menu-btn')?.addEventListener('click', () => {
+      menuDrawer.classList.remove('hidden');
+      menuDrawer.classList.add('flex');
+      gsap.to(menuDrawer, { opacity: 1, duration: 0.3, ease: 'power2.out' });
+      gsap.from('.drawer-link', { y: 24, opacity: 0, stagger: 0.05, duration: 0.4, ease: 'power3.out' });
+    });
+
+    const closeDrawer = () => {
+      gsap.to(menuDrawer, {
+        opacity: 0,
+        duration: 0.25,
+        onComplete: () => {
+          menuDrawer.classList.add('hidden');
+          menuDrawer.classList.remove('flex');
+        },
+      });
+    };
+    document.getElementById('close-menu-btn')?.addEventListener('click', closeDrawer);
+    document.querySelectorAll('.drawer-link').forEach((link) => link.addEventListener('click', closeDrawer));
+
+    // Product Category Filter
+    window.filterProducts = (category) => {
+      document.querySelectorAll('.prod-filter').forEach((btn) => {
+        const isActive = btn.getAttribute('data-filter') === category;
+        btn.classList.toggle('bg-white', isActive);
+        btn.classList.toggle('text-[#246B5A]', isActive);
+        btn.classList.toggle('bg-white/15', !isActive);
+        btn.classList.toggle('text-white', !isActive);
+      });
+      document.querySelectorAll('.product-item').forEach((card) => {
+        const show = category === 'All' || card.getAttribute('data-category') === category;
+        card.style.display = show ? 'flex' : 'none';
+      });
+    };
+
+    // Modals & Requirement List
+    const reqList = [];
+    const syncReqUI = () => {
+      document.getElementById('req-badge').textContent = reqList.length;
+      const listEl = document.getElementById('req-items-list');
+      const box = document.getElementById('req-message-box');
+      if (reqList.length === 0) {
+        listEl.innerHTML = '';
+      } else {
+        listEl.innerHTML = reqList
+          .map(
+            (item, i) =>
+              `<li class="flex items-center justify-between bg-[#FAF9F6] border border-zinc-200 px-3 py-2 rounded-xl">
+                <span>${item}</span>
+                <button type="button" onclick="removeReq(${i})" class="text-red-600 font-semibold cursor-pointer">Remove</button>
+              </li>`
+          )
+          .join('');
+        box.value = `Requirement List:\n- ${reqList.join('\n- ')}`;
+      }
+      const waText = encodeURIComponent(
+        reqList.length
+          ? `Hello Ozora Zylife, I would like to enquire about:\n- ${reqList.join('\n- ')}`
+          : 'Hello Ozora Zylife, I have an enquiry.'
+      );
+      document.getElementById('req-wa-link').href = `https://wa.me/918686812738?text=${waText}`;
+    };
+
+    window.addToRequirement = (item) => {
+      if (!reqList.includes(item)) reqList.push(item);
+      syncReqUI();
+      window.openEnquiryModal();
+    };
+
+    window.removeReq = (idx) => {
+      reqList.splice(idx, 1);
+      syncReqUI();
+    };
+
+    window.openProductModal = (title, badge, pack, desc) => {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-badge').textContent = badge;
+      document.getElementById('modal-pack').textContent = pack;
+      document.getElementById('modal-desc').textContent = desc;
+      document.getElementById('modal-add-btn').onclick = () => {
+        window.addToRequirement(`${title} (${pack})`);
+        window.closeModal('product-modal');
+      };
+      const m = document.getElementById('product-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    };
+
+    window.openCertModal = () => {
+      const m = document.getElementById('cert-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    };
+
+    window.openEnquiryModal = () => {
+      syncReqUI();
+      const m = document.getElementById('req-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    };
+
+    window.closeModal = (id) => {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    };
+
+    document.getElementById('open-req-btn')?.addEventListener('click', window.openEnquiryModal);
+  </script>
