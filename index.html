@@ -15,10 +15,10 @@
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <link rel="stylesheet" href="style.css" />
   <style type="text/tailwindcss">
-    @theme {
+    /* @theme {
       --font-display: "Clash Display", "Poppins", sans-serif;
       --font-sans: "Switzer", "Poppins", sans-serif;
-    }
+    } */
   </style>
 
 
@@ -96,7 +96,7 @@
   </header>
 
   <div id="menu-drawer"
-    class="fixed inset-0 z-[80] bg-zinc-100 text-black hidden flex-col justify-between p-6 sm:p-10 opacity-0">
+    class="fixed inset-0 z-[80] bg-black text-green-900 hidden flex-col justify-between p-6 sm:p-10 opacity-0">
     <div class="max-w-7xl mx-auto w-full flex items-center justify-between">
       <span class="font-display font-semibold text-lg tracking-wider text-white/90">OZORO ZYLIFE</span>
       <button type="button" id="close-menu-btn"
@@ -108,19 +108,19 @@
 
     <nav class="max-w-7xl mx-auto w-full flex flex-col gap-4 sm:gap-5 my-auto" aria-label="Full Screen Navigation">
       <a href="#home"
-        class="drawer-link font-display text-4xl sm:text-5xl font-medium text-white hover:translate-x-2 transition-transform">Home</a>
+        class="drawer-link font-display text-4xl sm:text-5xl font-medium text-white hover:text-green-600 hover:translate-x-2 transition-transform">Home</a>
       <a href="#products"
-        class="drawer-link font-display text-4xl sm:text-5xl font-medium text-white hover:translate-x-2 transition-transform">Products</a>
+        class="drawer-link font-display text-4xl sm:text-5xl font-medium text-white hover:text-green-700 hover:translate-x-2 transition-transform">Products</a>
       <a href="#systems"
-        class="drawer-link font-display text-4xl sm:text-5xl font-medium text-white hover:translate-x-2 transition-transform">Systems</a>
+        class="drawer-link font-display text-4xl sm:text-5xl font-medium text-white hover:text-green-700 hover:translate-x-2 transition-transform">Systems</a>
       <a href="#about"
-        class="drawer-link font-display text-4xl sm:text-5xl font-medium text-white hover:translate-x-2 transition-transform">About</a>
+        class="drawer-link font-display text-4xl sm:text-5xl font-medium text-white hover:text-green-700 hover:translate-x-2 transition-transform">About</a>
       <a href="#quality"
-        class="drawer-link font-display text-4xl sm:text-5xl font-medium text-white hover:translate-x-2 transition-transform">Quality</a>
+        class="drawer-link font-display text-4xl sm:text-5xl font-medium text-white hover:text-green-700 hover:translate-x-2 transition-transform">Quality</a>
       <a href="#certifications"
-        class="drawer-link font-display text-4xl sm:text-5xl font-medium text-white hover:translate-x-2 transition-transform">Certifications</a>
+        class="drawer-link font-display text-4xl sm:text-5xl font-medium text-white hover:text-green-700 hover:translate-x-2 transition-transform">Certifications</a>
       <a href="#contact"
-        class="drawer-link font-display text-4xl sm:text-5xl font-medium text-white hover:translate-x-2 transition-transform">Contact</a>
+        class="drawer-link font-display text-4xl sm:text-5xl font-medium text-white hover:text-green-700 hover:translate-x-2 transition-transform">Contact</a>
     </nav>
 
     <div class="max-w-7xl mx-auto w-full flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-white/15">
@@ -598,8 +598,7 @@
       </div>
     </section>
 
-    <!-- Orange CTA Banner -->
-    <section class="py-20 sm:py-28 bg-[#F38021] text-zinc-950">
+    <!-- <section class="py-20 sm:py-28 bg-[#F38021] text-zinc-950">
       <div class="max-w-7xl mx-auto px-5 sm:px-8">
         <div class="gsap-header max-w-xl">
           <h2 class="font-display text-4xl sm:text-6xl font-semibold tracking-tight text-zinc-950 leading-[1.06] mb-5">
@@ -625,9 +624,8 @@
           </div>
         </div>
       </div>
-    </section>
+    </section> -->
 
-    <!-- Direct Enquiry Form Section -->
     <section id="contact" class="py-20 bg-white border-t border-zinc-200/80 scroll-mt-20">
       <div class="max-w-7xl mx-auto px-5 sm:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
@@ -711,15 +709,15 @@
   </main>
 
   <!-- Footer -->
-  <footer class="bg-green-900 text-green-100/80 pt-14 pb-8">
+  <footer class="bg-white text-green-800 pt-14 pb-8 border border-t border-green-800 rounded-2xl p-6 space-y-2.5"">
     <div class="max-w-7xl mx-auto px-5 sm:px-8">
 
       <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-green-800">
 
-        <!-- Brand Column -->
         <div class="md:col-span-5">
-          <span class="font-display font-semibold text-xl text-white">Ozoro Zylife</span>
-          <p class="text-sm text-green-100/75 mt-2 max-w-sm leading-relaxed">
+          <span class="font-display font-semibold text-xl text-black">Ozoro Zylife</span><br>
+          <span class="text-sm text-black">Click to see The Location</span>
+          <p class="text-sm text-black mt-2 max-w-sm leading-relaxed">
             <a href="https://www.google.com/maps/search/?api=1&query=Nagal%20Pudur%203rd%20Street%2C%20Mendonsa%20Colony%2C%20Dindigul%2C%20Tamil%20Nadu%20624003%2C%20India"
               target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
               Nagal Pudur 3rd Street, Mendonsa Colony, Dindigul, Tamil Nadu 624003, India
@@ -727,37 +725,36 @@
           </p>
         </div>
 
-        <!-- Quick Links (Two-Column Split with Divider) -->
         <div class="md:col-span-4">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Quick Links</h2>
+          <h2 class="text-xs font-bold uppercase tracking-wider text-black mb-4">Quick Links</h2>
           <div class="flex items-stretch gap-6 text-sm">
             <div class="flex flex-col gap-y-3">
-              <a href="#products" class="hover:text-white transition-all duration-300 hover:translate-x-1.5">Product</a>
-              <a href="#systems" class="hover:text-white transition-all duration-300 hover:translate-x-1.5">System</a>
-              <a href="#about" class="hover:text-white transition-all duration-300 hover:translate-x-1.5">About</a>
-              <a href="#quality" class="hover:text-white transition-all duration-300 hover:translate-x-1.5">Quality</a>
-              <a href="#contact" class="hover:text-white transition-all duration-300 hover:translate-x-1.5">Contact</a>
+              <a href="#products" class="hover:text-green-700 transition-all duration-300 hover:translate-x-1.5">Product</a>
+              <a href="#systems" class="hover:text-green-700 transition-all duration-300 hover:translate-x-1.5">System</a>
+              <a href="#about" class="hover:text-green-700 transition-all duration-300 hover:translate-x-1.5">About</a>
+              <a href="#quality" class="hover:text-green-700 transition-all duration-300 hover:translate-x-1.5">Quality</a>
+              <a href="#contact" class="hover:text-green-700 transition-all duration-300 hover:translate-x-1.5">Contact</a>
             </div>
 
             <div class="w-px bg-green-800" aria-hidden="true"></div>
 
             <div class="flex flex-col gap-y-3">
               <a href="#allopathy"
-                class="hover:text-white transition-all duration-300 hover:translate-x-1.5">Allopathy</a>
+                class="hover:text-green-700 transition-all duration-300 hover:translate-x-1.5">Allopathy</a>
               <a href="#ayurveda"
-                class="hover:text-white transition-all duration-300 hover:translate-x-1.5">Ayurveda</a>
+                class="hover:text-green-700 transition-all duration-300 hover:translate-x-1.5">Ayurveda</a>
               <a href="#certifications"
-                class="hover:text-white transition-all duration-300 hover:translate-x-1.5">Certifications</a>
+                class="hover:text-green-700 transition-all duration-300 hover:translate-x-1.5">Certifications</a>
               <a href="https://wa.me/918686812738" target="_blank" rel="noopener noreferrer"
-                class="text-amber-300 hover:text-white transition-all duration-300 hover:translate-x-1.5">WhatsApp</a>
+                class="text-amber-300 hover:text-green-700 transition-all duration-300 hover:translate-x-1.5">WhatsApp</a>
             </div>
           </div>
         </div>
 
         <!-- Contact Column -->
         <div class="md:col-span-3 space-y-2.5 text-sm">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Contact</h2>
-          <p class="text-green-100/75 leading-relaxed">Dindigul, Tamil Nadu 624003</p>
+          <h2 class="text-xs font-bold uppercase tracking-wider text-black mb-4">Contact</h2>
+          <p class="text-green-900 leading-relaxed">Dindigul, Tamil Nadu 624003</p>
           <p>
             <a href="https://wa.me/918686812738?text=Hello%20Ozora%20Zylife%2C%20I%20would%20like%20to%20enquire."
               target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">+91 8686812738</a>
@@ -770,7 +767,7 @@
       </div>
 
       <!-- Bottom Copyright Row -->
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-green-200/70">
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-green-900">
         <p>&copy; 2026 Ozoro Zylife. All rights reserved.</p>
         <div class="flex items-center gap-5">
           <a href="#home" class="hover:text-white transition-colors">Privacy Policy</a>

@@ -5,6 +5,7 @@
 html,
 body {
     overflow-x: clip;
+    font-family: 'Poppins', sans-serif;
 }
 
 html.lenis,
