@@ -1027,6 +1027,11 @@ export function createHero(canvas, hero, extS) {
         }
       });
 
+      if (rawMeshes.length === 0) {
+        console.warn('[hero3d] Loaded GLB contains no renderable meshes.');
+        return;
+      }
+
       const center = meshBox.getCenter(new THREE.Vector3());
       const size = meshBox.getSize(new THREE.Vector3());
       const maxDim = Math.max(size.x, size.y, size.z) || 1;
@@ -1047,6 +1052,12 @@ export function createHero(canvas, hero, extS) {
 
         rawMeshes.forEach((origMesh) => {
           const clone = origMesh.clone();
+          clone.geometry = origMesh.geometry.clone();
+          clone.geometry.applyMatrix4(origMesh.matrixWorld);
+          clone.geometry.translate(-center.x, -center.y, -center.z);
+          clone.position.set(0, 0, 0);
+          clone.quaternion.identity();
+          clone.scale.set(1, 1, 1);
           const oldMat = origMesh.material;
           const baseColor = oldMat?.color ? oldMat.color.clone() : new THREE.Color('#f7f7f4');
           const isScoreBar = baseColor.r < 0.75 && baseColor.g < 0.75;
@@ -1072,7 +1083,6 @@ export function createHero(canvas, hero, extS) {
           clone.material = pieceMat;
           clone.castShadow = !lowEnd;
           clone.receiveShadow = !lowEnd;
-          clone.position.sub(center);
 
           pivot.add(clone);
           tabletMeshes.push(clone);
@@ -1098,7 +1108,7 @@ export function createHero(canvas, hero, extS) {
       }
     },
     undefined,
-    (err) => console.error('Scene 3D model Failed to load scene (2).glb:', err)
+    (err) => console.error('[hero3d] Failed to load assets/scene (3).glb:', err)
   );
 
   /* ---------------- Granules: Pellets + Micro-Tablets ---------------- */
@@ -1316,7 +1326,6 @@ export function createHero(canvas, hero, extS) {
 
   const m = new THREE.Matrix4();
   const q = new THREE.Quaternion();
-  const worldQ = new THREE.Quaternion();
   const v = new THREE.Vector3();
   const sv = new THREE.Vector3();
   const tmp = new THREE.Vector3();
@@ -1362,8 +1371,6 @@ export function createHero(canvas, hero, extS) {
     const shatterAmount = openEase * 1.35 + hideEase * 1.8;
     const pieceScale = Math.max(0.0001, 1 - hideEase);
 
-    cap.getWorldQuaternion(worldQ);
-
     for (let i = 0; i < pieces.length; i++) {
       const p = pieces[i];
       p.group.position.copy(p.dir).multiplyScalar(shatterAmount);
@@ -1375,12 +1382,10 @@ export function createHero(canvas, hero, extS) {
       p.group.scale.setScalar(pieceScale);
 
       p.planes[0].normal
-        .set(-Math.sin((i / PIECE_COUNT) * Math.PI * 2), 0, Math.cos((i / PIECE_COUNT) * Math.PI * 2))
-        .applyQuaternion(worldQ);
+        .set(-Math.sin((i / PIECE_COUNT) * Math.PI * 2), 0, Math.cos((i / PIECE_COUNT) * Math.PI * 2));
 
       p.planes[1].normal
-        .set(Math.sin(((i + 1) / PIECE_COUNT) * Math.PI * 2), 0, -Math.cos(((i + 1) / PIECE_COUNT) * Math.PI * 2))
-        .applyQuaternion(worldQ);
+        .set(Math.sin(((i + 1) / PIECE_COUNT) * Math.PI * 2), 0, -Math.cos(((i + 1) / PIECE_COUNT) * Math.PI * 2));
     }
 
     // Particles burst & morph into Cellular Core + Orbital Rings
