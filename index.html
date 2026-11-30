@@ -4,7 +4,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Ozoro Zylife — Modern Medicine & Traditional Wisdom. One trusted name in pharmaceutical and herbal healthcare." />
   <title>Ozoro Zylife — Modern Medicine &amp; Traditional Wisdom</title>
 
   <link rel="stylesheet"
@@ -34,6 +33,7 @@
         "lenis": "https://esm.sh/lenis@1.1.18"
       }
     }
+    
   </script>
 </head>
 
@@ -43,15 +43,9 @@
     class="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#277161] to-[#f38021] origin-left scale-x-0 z-[60] pointer-events-none">
   </div>
 
-<<<<<<< HEAD
-  <!-- <header id="site-header"
-    class="sticky top-0 w-full left-0 right-0 z-50 bg-white/85 backdrop-blur-md border-b border-zinc-200/70 transition-shadow duration-300">
-=======
   <header id="site-header"
-    class="sticky top-0 w-full left-0 right-0 z-50 bg-[#FAF9F6]/90 backdrop-blur-md border-b border-zinc-200/80 transition-shadow duration-300">
->>>>>>> 31f6f1e4d48d5a26c3916f07270135b58d741a2a
+    class="sticky top-0 w-full left-0 right-0 z-50 bg-white/85 backdrop-blur-md border-b border-zinc-200/70 transition-shadow duration-300">
     <nav class="max-w-7xl mx-auto flex items-center justify-between px-5 sm:px-8 h-20" aria-label="Primary Navigation">
-
       <a href="#home"
         class="nav-item inline-flex items-center gap-2.5 font-display font-semibold text-xl sm:text-2xl tracking-tight text-green-950">
         <span class="rounded-xl flex items-center justify-center text-base font-bold">
@@ -65,176 +59,89 @@
         </span>
       </a>
 
-      <div class="hidden lg:flex items-center gap-7 text-sm font-medium text-zinc-700">
-        <a href="#systems" class="nav-item group relative py-1 hover:text-[#277161] transition-colors">
-          <span>Systems</span>
-          <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#277161] opacity-0 group-hover:opacity-100 transition-opacity"></span>
-        </a>
-        <a href="#products" class="nav-item group relative py-1 hover:text-[#277161] transition-colors">
-          <span>Products</span>
-          <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#277161] opacity-0 group-hover:opacity-100 transition-opacity"></span>
-        </a>
-        <a href="#about" class="nav-item group relative py-1 hover:text-[#277161] transition-colors">
-          <span>About</span>
-          <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#277161] opacity-0 group-hover:opacity-100 transition-opacity"></span>
-        </a>
-        <a href="#quality" class="nav-item group relative py-1 hover:text-[#277161] transition-colors">
-          <span>Quality</span>
-          <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#277161] opacity-0 group-hover:opacity-100 transition-opacity"></span>
-        </a>
-        <a href="#certifications" class="nav-item group relative py-1 hover:text-[#277161] transition-colors">
-          <span>Certifications</span>
-          <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#277161] opacity-0 group-hover:opacity-100 transition-opacity"></span>
-        </a>
-        <a href="#contact" class="nav-item group relative py-1 hover:text-[#277161] transition-colors">
-          <span>Contact</span>
-          <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#277161] opacity-0 group-hover:opacity-100 transition-opacity"></span>
-        </a>
+      <div class="hidden lg:flex items-center gap-8 text-sm font-medium uppercase tracking-wider text-zinc-700">
+        <a href="#products" class="nav-item hover:text-[#277161] transition-colors">Product</a>
+        <a href="#systems" class="nav-item hover:text-[#277161] transition-colors">System</a>
+        <a href="#about" class="nav-item hover:text-[#277161] transition-colors">About</a>
+        <a href="#quality" class="nav-item hover:text-[#277161] transition-colors">Quality</a>
+        <a href="#contact" class="nav-item hover:text-[#277161] transition-colors">Contact</a>
       </div>
 
       <div class="flex items-center gap-2.5 sm:gap-3">
         <button type="button" id="open-req-btn"
-          class="nav-item inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white hover:bg-zinc-100 border border-zinc-200/90 text-xs font-semibold text-zinc-800 transition-colors cursor-pointer">
+          class="nav-item inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-zinc-100 hover:bg-zinc-200/80 text-xs font-semibold text-zinc-800 transition-colors cursor-pointer">
           <span>List</span>
           <span id="req-badge"
             class="w-5 h-5 rounded-full bg-[#277161] text-white text-[11px] flex items-center justify-center font-bold">0</span>
         </button>
 
         <a href="#contact"
-          class="nav-item hidden sm:inline-flex items-center justify-center gap-2 text-xs font-semibold tracking-wide bg-[#277161] hover:bg-[#1e594c] text-white px-5 py-2.5 rounded-full transition-colors">
-          <span>Send a Query</span>
-          <span class="text-[#f38021]">&bull;</span>
+          class="nav-item hidden sm:inline-flex items-center justify-center uppercase text-xs font-semibold tracking-wider bg-[#f38021] hover:bg-orange-600 text-white px-5 sm:px-6 py-3 rounded-full transition-colors">
+          Send a Query
         </a>
 
         <button type="button" id="open-menu-btn"
-          class="nav-item lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-white hover:bg-zinc-100 border border-zinc-200 text-zinc-900 transition-colors cursor-pointer"
-          aria-label="Open navigation menu" aria-expanded="false" aria-controls="menu-drawer">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          class="nav-item lg:hidden inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-zinc-900 text-white hover:bg-zinc-800 text-xs font-semibold uppercase tracking-widest transition-colors cursor-pointer"
+          aria-label="Open menu">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
             stroke-linecap="round">
-            <line x1="4" y1="9" x2="20" y2="9" />
-            <line x1="8" y1="15" x2="20" y2="15" />
+            <line x1="3" y1="7" x2="21" y2="7" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="17" x2="21" y2="17" />
           </svg>
+          <span>Menu</span>
         </button>
       </div>
-
     </nav>
-  </header> -->
+  </header>
 
-<<<<<<< HEAD
-  <!-- <div id="menu-drawer"
+  <div id="menu-drawer"
     class="fixed inset-0 z-[80] bg-zinc-100 text-black hidden flex-col justify-between p-6 sm:p-10 opacity-0">
     <div class="max-w-7xl mx-auto w-full flex items-center justify-between">
       <span class="font-display font-semibold text-lg tracking-wider text-white/90">OZORO ZYLIFE</span>
-=======
-  <div id="menu-backdrop"
-    class="fixed inset-0 z-[75] bg-zinc-950/35 backdrop-blur-xs hidden opacity-0 transition-opacity"
-    aria-hidden="true"></div>
-
-  <aside id="menu-drawer"
-    class="fixed top-0 right-0 bottom-0 z-[80] w-full max-w-[380px] bg-[#FAF9F6] text-zinc-900 border-l border-zinc-200 shadow-2xl rounded-l-3xl hidden flex-col justify-between p-6 sm:p-8 translate-x-full"
-    aria-label="Mobile Navigation Drawer">
-
-    <div class="flex items-center justify-between pb-5 border-b border-zinc-200/80">
-      <div class="flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-[#f38021]"></span>
-        <span class="text-xs font-semibold uppercase tracking-widest text-zinc-500">Navigation</span>
-      </div>
->>>>>>> 31f6f1e4d48d5a26c3916f07270135b58d741a2a
       <button type="button" id="close-menu-btn"
-        class="w-9 h-9 rounded-full bg-white hover:bg-zinc-100 border border-zinc-200 text-zinc-700 flex items-center justify-center transition-colors cursor-pointer"
-        aria-label="Close navigation menu">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round">
-          <line x1="6" y1="6" x2="18" y2="18" />
-          <line x1="18" y1="6" x2="6" y2="18" />
-        </svg>
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-xs font-semibold uppercase tracking-[0.2em] text-white transition-colors cursor-pointer">
+        <span>Close</span>
+        <span>&times;</span>
       </button>
     </div>
 
-    <nav class="flex flex-col divide-y divide-zinc-200/70 my-auto py-4">
+    <nav class="max-w-7xl mx-auto w-full flex flex-col gap-4 sm:gap-5 my-auto" aria-label="Full Screen Navigation">
       <a href="#home"
-        class="drawer-link group flex items-center justify-between py-3.5 text-zinc-900 hover:text-[#277161] transition-colors">
-        <div class="flex items-baseline gap-3.5">
-          <span class="font-mono text-[11px] text-zinc-400 group-hover:text-[#f38021] transition-colors">01</span>
-          <span class="font-display text-2xl font-medium tracking-tight group-hover:translate-x-1 transition-transform">Home</span>
-        </div>
-        <span class="text-xs text-zinc-400 group-hover:text-[#277161] transition-colors">&rarr;</span>
-      </a>
-
-      <a href="#systems"
-        class="drawer-link group flex items-center justify-between py-3.5 text-zinc-900 hover:text-[#277161] transition-colors">
-        <div class="flex items-baseline gap-3.5">
-          <span class="font-mono text-[11px] text-zinc-400 group-hover:text-[#f38021] transition-colors">02</span>
-          <span class="font-display text-2xl font-medium tracking-tight group-hover:translate-x-1 transition-transform">Systems of Care</span>
-        </div>
-        <span class="text-xs text-zinc-400 group-hover:text-[#277161] transition-colors">&rarr;</span>
-      </a>
-
+        class="drawer-link font-display text-4xl sm:text-5xl font-medium text-white hover:translate-x-2 transition-transform">Home</a>
       <a href="#products"
-        class="drawer-link group flex items-center justify-between py-3.5 text-zinc-900 hover:text-[#277161] transition-colors">
-        <div class="flex items-baseline gap-3.5">
-          <span class="font-mono text-[11px] text-zinc-400 group-hover:text-[#f38021] transition-colors">03</span>
-          <span class="font-display text-2xl font-medium tracking-tight group-hover:translate-x-1 transition-transform">Products</span>
-        </div>
-        <span class="text-xs text-zinc-400 group-hover:text-[#277161] transition-colors">&rarr;</span>
-      </a>
-
+        class="drawer-link font-display text-4xl sm:text-5xl font-medium text-white hover:translate-x-2 transition-transform">Products</a>
+      <a href="#systems"
+        class="drawer-link font-display text-4xl sm:text-5xl font-medium text-white hover:translate-x-2 transition-transform">Systems</a>
       <a href="#about"
-        class="drawer-link group flex items-center justify-between py-3.5 text-zinc-900 hover:text-[#277161] transition-colors">
-        <div class="flex items-baseline gap-3.5">
-          <span class="font-mono text-[11px] text-zinc-400 group-hover:text-[#f38021] transition-colors">04</span>
-          <span class="font-display text-2xl font-medium tracking-tight group-hover:translate-x-1 transition-transform">About</span>
-        </div>
-        <span class="text-xs text-zinc-400 group-hover:text-[#277161] transition-colors">&rarr;</span>
-      </a>
-
+        class="drawer-link font-display text-4xl sm:text-5xl font-medium text-white hover:translate-x-2 transition-transform">About</a>
       <a href="#quality"
-        class="drawer-link group flex items-center justify-between py-3.5 text-zinc-900 hover:text-[#277161] transition-colors">
-        <div class="flex items-baseline gap-3.5">
-          <span class="font-mono text-[11px] text-zinc-400 group-hover:text-[#f38021] transition-colors">05</span>
-          <span class="font-display text-2xl font-medium tracking-tight group-hover:translate-x-1 transition-transform">Quality</span>
-        </div>
-        <span class="text-xs text-zinc-400 group-hover:text-[#277161] transition-colors">&rarr;</span>
-      </a>
-
+        class="drawer-link font-display text-4xl sm:text-5xl font-medium text-white hover:translate-x-2 transition-transform">Quality</a>
       <a href="#certifications"
-        class="drawer-link group flex items-center justify-between py-3.5 text-zinc-900 hover:text-[#277161] transition-colors">
-        <div class="flex items-baseline gap-3.5">
-          <span class="font-mono text-[11px] text-zinc-400 group-hover:text-[#f38021] transition-colors">06</span>
-          <span class="font-display text-2xl font-medium tracking-tight group-hover:translate-x-1 transition-transform">Certifications</span>
-        </div>
-        <span class="text-xs text-zinc-400 group-hover:text-[#277161] transition-colors">&rarr;</span>
-      </a>
+        class="drawer-link font-display text-4xl sm:text-5xl font-medium text-white hover:translate-x-2 transition-transform">Certifications</a>
+      <a href="#contact"
+        class="drawer-link font-display text-4xl sm:text-5xl font-medium text-white hover:translate-x-2 transition-transform">Contact</a>
     </nav>
 
-    <div class="rounded-2xl bg-white border border-zinc-200/90 p-4 space-y-3">
-      <button type="button" onclick="closeDrawer(); openEnquiryModal();"
-        class="w-full py-3 px-5 rounded-xl bg-[#277161] hover:bg-[#1e594c] text-white text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer">
-        Send an Enquiry &rarr;
-      </button>
-
-      <div class="flex items-center justify-between text-xs text-zinc-500 pt-1">
-        <span>Dindigul, TN</span>
-        <a href="https://wa.me/918686812738?text=Hello%20Ozora%20Zylife%2C%20I%20would%20like%20to%20enquire."
-          target="_blank" rel="noopener noreferrer"
-          class="font-semibold text-[#f38021] hover:underline">
-          WhatsApp Support &rarr;
-        </a>
-      </div>
+    <div class="max-w-7xl mx-auto w-full flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-white/15">
+      <a href="https://wa.me/918686812738?text=Hello%20Ozora%20Zylife%2C%20I%20would%20like%20to%20enquire%20about%20your%20products."
+        target="_blank" rel="noopener noreferrer"
+        class="inline-flex items-center gap-3 px-7 py-4 rounded-full bg-white hover:bg-zinc-100 text-zinc-900 text-sm font-semibold shadow-md transition-colors">
+        <span>Chat on WhatsApp</span>
+        <span>&rarr;</span>
+      </a>
+      <span class="text-xs text-white/75">Dindigul, Tamil Nadu &bull; +91 8686812738</span>
     </div>
-<<<<<<< HEAD
-  </div> -->
-=======
-
-  </aside>
->>>>>>> 31f6f1e4d48d5a26c3916f07270135b58d741a2a
+  </div>
 
   <main>
 
     <section id="home" class="relative h-[300vh] w-full">
       <div id="hero-viewport" class="sticky top-0 h-screen w-full overflow-hidden">
+        <div class="md: flex flex-col items-end">
+          <canvas id="hero-canvas" class="absolute inset-0 w-full h-full block"></canvas>
+        </div>
 
-        <canvas id="hero-canvas" class="absolute inset-0 w-full h-full block"></canvas>
 
         <div
           class="relative z-10 max-w-7xl mx-auto h-full px-5 sm:px-8 flex flex-col justify-end pb-12 lg:justify-center lg:pb-0 pointer-events-none">
@@ -415,6 +322,7 @@
             </div>
           </article>
 
+          <!-- Product 2 -->
           <article data-category="Allopathy"
             class="gsap-card product-item min-w-[285px] sm:min-w-[310px] lg:min-w-0 snap-start flex flex-col justify-between">
             <div>
@@ -453,6 +361,7 @@
             </div>
           </article>
 
+          <!-- Product 3 -->
           <article data-category="Ayurveda"
             class="gsap-card product-item min-w-[285px] sm:min-w-[310px] lg:min-w-0 snap-start flex flex-col justify-between">
             <div>
@@ -492,6 +401,7 @@
             </div>
           </article>
 
+          <!-- Product 4 -->
           <article data-category="Ayurveda"
             class="gsap-card product-item min-w-[285px] sm:min-w-[310px] lg:min-w-0 snap-start flex flex-col justify-between">
             <div>
@@ -535,6 +445,7 @@
       </div>
     </section>
 
+    <!-- About Ozoro Zylife -->
     <section id="about" class="py-20 sm:py-28 bg-[#FAF9F6] border-t border-zinc-200/80 scroll-mt-20">
       <div class="max-w-7xl mx-auto px-5 sm:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -581,6 +492,7 @@
       </div>
     </section>
 
+    <!-- Quality Section: Why Choose Ozora Zylife -->
     <section id="quality" class="py-20 sm:py-28 bg-white border-t border-zinc-200/80 scroll-mt-20">
       <div class="max-w-7xl mx-auto px-5 sm:px-8">
 
@@ -593,13 +505,8 @@
 
         <div class="gsap-card-grid space-y-16">
 
-<<<<<<< HEAD
           <!-- Item 01 -->
           <div class="gsap-card grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pb-14 border-b border-zinc-200">
-=======
-          <div
-            class="gsap-card grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pb-14 border-b border-zinc-200">
->>>>>>> 31f6f1e4d48d5a26c3916f07270135b58d741a2a
             <div class="lg:col-span-2 font-mono text-xs font-semibold tracking-widest text-zinc-500 pt-2">
               01
             </div>
@@ -619,6 +526,7 @@
             </div>
           </div>
 
+          <!-- Item 02 -->
           <div class="gsap-card grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div class="lg:col-span-2 font-mono text-xs font-semibold tracking-widest text-zinc-500 pt-2">
               02
@@ -643,13 +551,8 @@
       </div>
     </section>
 
-<<<<<<< HEAD
     <!-- Certifications Banner -->
     <section id="certifications" class="relative py-24 sm:py-32 bg-zinc-900 text-white overflow-hidden scroll-mt-20">
-=======
-    <section id="certifications"
-      class="relative py-24 sm:py-32 bg-zinc-900 text-white overflow-hidden scroll-mt-20">
->>>>>>> 31f6f1e4d48d5a26c3916f07270135b58d741a2a
       <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1400&q=80"
         alt="Certified pharmaceutical production line" class="absolute inset-0 w-full h-full object-cover opacity-55" />
       <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/30"></div>
@@ -673,6 +576,7 @@
       </div>
     </section>
 
+    <!-- Smooth Infinite Ticker Strip -->
     <section class="bg-zinc-950 py-8 overflow-hidden border-y border-white/10" aria-label="Healthcare Systems Ticker">
       <div class="animate-marquee flex items-center gap-10 whitespace-nowrap">
         <span class="text-3xl sm:text-5xl font-display text-white flex items-center gap-6"><span
@@ -694,6 +598,7 @@
       </div>
     </section>
 
+    <!-- Orange CTA Banner -->
     <section class="py-20 sm:py-28 bg-[#F38021] text-zinc-950">
       <div class="max-w-7xl mx-auto px-5 sm:px-8">
         <div class="gsap-header max-w-xl">
@@ -722,6 +627,7 @@
       </div>
     </section>
 
+    <!-- Direct Enquiry Form Section -->
     <section id="contact" class="py-20 bg-white border-t border-zinc-200/80 scroll-mt-20">
       <div class="max-w-7xl mx-auto px-5 sm:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
@@ -804,11 +710,13 @@
 
   </main>
 
+  <!-- Footer -->
   <footer class="bg-green-900 text-green-100/80 pt-14 pb-8">
     <div class="max-w-7xl mx-auto px-5 sm:px-8">
 
       <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-green-800">
 
+        <!-- Brand Column -->
         <div class="md:col-span-5">
           <span class="font-display font-semibold text-xl text-white">Ozoro Zylife</span>
           <p class="text-sm text-green-100/75 mt-2 max-w-sm leading-relaxed">
@@ -819,6 +727,7 @@
           </p>
         </div>
 
+        <!-- Quick Links (Two-Column Split with Divider) -->
         <div class="md:col-span-4">
           <h2 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Quick Links</h2>
           <div class="flex items-stretch gap-6 text-sm">
@@ -845,6 +754,7 @@
           </div>
         </div>
 
+        <!-- Contact Column -->
         <div class="md:col-span-3 space-y-2.5 text-sm">
           <h2 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Contact</h2>
           <p class="text-green-100/75 leading-relaxed">Dindigul, Tamil Nadu 624003</p>
@@ -859,6 +769,7 @@
 
       </div>
 
+      <!-- Bottom Copyright Row -->
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-green-200/70">
         <p>&copy; 2026 Ozoro Zylife. All rights reserved.</p>
         <div class="flex items-center gap-5">
@@ -870,14 +781,9 @@
     </div>
   </footer>
 
-<<<<<<< HEAD
   <!-- Floating Orange WhatsApp Button -->
   <a href="https://wa.me/918686812738?text=Hello%20Ozora%20Zylife%2C%20I%20would%20like%20to%20enquire." target="_blank"
     rel="noopener noreferrer" aria-label="Chat on WhatsApp"
-=======
-  <a href="https://wa.me/918686812738?text=Hello%20Ozora%20Zylife%2C%20I%20would%20like%20to%20enquire."
-    target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
->>>>>>> 31f6f1e4d48d5a26c3916f07270135b58d741a2a
     class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-[#f38021] hover:bg-orange-600 text-zinc-950 flex items-center justify-center shadow-lg transition-transform hover:scale-105">
     <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
       stroke-linejoin="round">
@@ -886,6 +792,7 @@
     </svg>
   </a>
 
+  <!-- Product Details Modal -->
   <div id="product-modal"
     class="fixed inset-0 z-[90] bg-black/60 backdrop-blur-xs hidden items-center justify-center p-5">
     <div class="bg-white text-zinc-900 max-w-md w-full rounded-3xl p-7 relative shadow-2xl">
@@ -905,13 +812,8 @@
     </div>
   </div>
 
-<<<<<<< HEAD
   <!-- Certifications Modal -->
   <div id="cert-modal" class="fixed inset-0 z-[90] bg-black/60 backdrop-blur-xs hidden items-center justify-center p-5">
-=======
-  <div id="cert-modal"
-    class="fixed inset-0 z-[90] bg-black/60 backdrop-blur-xs hidden items-center justify-center p-5">
->>>>>>> 31f6f1e4d48d5a26c3916f07270135b58d741a2a
     <div class="bg-white text-zinc-900 max-w-lg w-full rounded-3xl p-7 relative shadow-2xl">
       <button type="button" onclick="closeModal('cert-modal')"
         class="absolute top-5 right-5 w-9 h-9 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center font-bold cursor-pointer">
@@ -945,13 +847,8 @@
     </div>
   </div>
 
-<<<<<<< HEAD
   <!-- Requirement List & Enquiry Modal -->
   <div id="req-modal" class="fixed inset-0 z-[90] bg-black/60 backdrop-blur-xs hidden items-center justify-center p-5">
-=======
-  <div id="req-modal"
-    class="fixed inset-0 z-[90] bg-black/60 backdrop-blur-xs hidden items-center justify-center p-5">
->>>>>>> 31f6f1e4d48d5a26c3916f07270135b58d741a2a
     <div class="bg-white text-zinc-900 max-w-md w-full rounded-3xl p-7 relative shadow-2xl">
       <button type="button" onclick="closeModal('req-modal')"
         class="absolute top-5 right-5 w-9 h-9 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center font-bold cursor-pointer">
@@ -1001,15 +898,10 @@
     const hero3d = createHero(canvas, viewport);
     const { S } = hero3d;
 
-    // const applyResponsiveOffset = () => {
-    //   const desktop = window.innerWidth >= 1024;
-    //   // S.shiftX = desktop ? 1.35 : 0;
-    //   // S.shiftY = desktop ? 0 : 0.65;
-    // };
-
     const applyResponsiveOffset = () => {
-      S.shiftX = 0;
-      S.shiftY = 0;
+      const desktop = window.innerWidth >= 1024;
+      S.shiftX = desktop ? 1.35 : 0;
+      S.shiftY = desktop ? 0 : 0.65;
     };
     applyResponsiveOffset();
     window.addEventListener('resize', applyResponsiveOffset);
@@ -1168,53 +1060,29 @@
       });
     }
 
+    // Mobile / Tablet Menu Drawer Animation
     const menuDrawer = document.getElementById('menu-drawer');
-    const menuBackdrop = document.getElementById('menu-backdrop');
-    const openMenuBtn = document.getElementById('open-menu-btn');
-
-    const openDrawer = () => {
-      menuBackdrop.classList.remove('hidden');
+    document.getElementById('open-menu-btn')?.addEventListener('click', () => {
       menuDrawer.classList.remove('hidden');
       menuDrawer.classList.add('flex');
-      openMenuBtn?.setAttribute('aria-expanded', 'true');
+      gsap.to(menuDrawer, { opacity: 1, duration: 0.3, ease: 'power2.out' });
+      gsap.from('.drawer-link', { y: 24, opacity: 0, stagger: 0.05, duration: 0.4, ease: 'power3.out' });
+    });
 
-      gsap.to(menuBackdrop, { opacity: 1, duration: 0.3, ease: 'power2.out' });
-      gsap.to(menuDrawer, { x: '0%', duration: 0.45, ease: 'power3.out' });
-      gsap.fromTo(
-        '.drawer-link',
-        { x: 20, opacity: 0 },
-        { x: 0, opacity: 1, stagger: 0.045, duration: 0.4, ease: 'power3.out', delay: 0.1 }
-      );
-    };
-
-    window.closeDrawer = () => {
-      openMenuBtn?.setAttribute('aria-expanded', 'false');
-      gsap.to(menuBackdrop, {
+    const closeDrawer = () => {
+      gsap.to(menuDrawer, {
         opacity: 0,
         duration: 0.25,
-        onComplete: () => menuBackdrop.classList.add('hidden'),
-      });
-      gsap.to(menuDrawer, {
-        x: '100%',
-        duration: 0.35,
-        ease: 'power3.in',
         onComplete: () => {
           menuDrawer.classList.add('hidden');
           menuDrawer.classList.remove('flex');
         },
       });
     };
+    document.getElementById('close-menu-btn')?.addEventListener('click', closeDrawer);
+    document.querySelectorAll('.drawer-link').forEach((link) => link.addEventListener('click', closeDrawer));
 
-    openMenuBtn?.addEventListener('click', openDrawer);
-    document.getElementById('close-menu-btn')?.addEventListener('click', window.closeDrawer);
-    menuBackdrop?.addEventListener('click', window.closeDrawer);
-    document.querySelectorAll('.drawer-link').forEach((link) => link.addEventListener('click', window.closeDrawer));
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !menuDrawer.classList.contains('hidden')) {
-        window.closeDrawer();
-      }
-    });
-
+    // Product Category Filter
     window.filterProducts = (category) => {
       document.querySelectorAll('.prod-filter').forEach((btn) => {
         const isActive = btn.getAttribute('data-filter') === category;
@@ -1229,6 +1097,7 @@
       });
     };
 
+    // Modals & Requirement List
     const reqList = [];
     const syncReqUI = () => {
       document.getElementById('req-badge').textContent = reqList.length;
