@@ -1,5 +1,5 @@
-::--webkit-scrollbar {
-    display: hidden;
+::-webkit-scrollbar {
+    display: none;
 }
 
 html,
