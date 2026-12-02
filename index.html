@@ -79,6 +79,10 @@
           class="nav-item hidden sm:inline-flex items-center justify-center uppercase text-xs font-semibold tracking-wider bg-[#f38021] hover:bg-orange-600 text-white px-5 sm:px-6 py-3 rounded-full transition-colors">
           Send a Query
         </a>
+        <a href="admin.html"
+          class="nav-item hidden sm:inline-flex items-center justify-center uppercase text-xs font-semibold tracking-wider bg-[#277161] hover:bg-orange-600 text-white px-5 sm:px-6 py-3 rounded-full transition-colors">
+          Admin Login
+        </a>
 
         <button type="button" id="open-menu-btn"
           class="nav-item lg:hidden inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-zinc-900 text-white hover:bg-zinc-800 text-xs font-semibold uppercase tracking-widest transition-colors cursor-pointer"
@@ -108,19 +112,21 @@
 
     <nav class="max-w-7xl mx-auto w-full flex flex-col gap-4 sm:gap-5 my-auto" aria-label="Full Screen Navigation">
       <a href="#home"
-        class="drawer-link font-display text-4xl sm:text-5xl font-medium text-white hover:text-green-600 hover:translate-x-2 transition-transform">Home</a>
+        class="drawer-link font-display text-2xl sm:text-3xl font-medium text-white hover:text-green-600 hover:translate-x-2 transition-transform">Home</a>
       <a href="#products"
-        class="drawer-link font-display text-4xl sm:text-5xl font-medium text-white hover:text-green-700 hover:translate-x-2 transition-transform">Products</a>
+        class="drawer-link font-display text-2xl sm:text-3xl font-medium text-white hover:text-green-700 hover:translate-x-2 transition-transform">Products</a>
       <a href="#systems"
-        class="drawer-link font-display text-4xl sm:text-5xl font-medium text-white hover:text-green-700 hover:translate-x-2 transition-transform">Systems</a>
+        class="drawer-link font-display text-2xl sm:text-3xl font-medium text-white hover:text-green-700 hover:translate-x-2 transition-transform">Systems</a>
       <a href="#about"
-        class="drawer-link font-display text-4xl sm:text-5xl font-medium text-white hover:text-green-700 hover:translate-x-2 transition-transform">About</a>
+        class="drawer-link font-display text-2xl sm:text-3xl font-medium text-white hover:text-green-700 hover:translate-x-2 transition-transform">About</a>
       <a href="#quality"
-        class="drawer-link font-display text-4xl sm:text-5xl font-medium text-white hover:text-green-700 hover:translate-x-2 transition-transform">Quality</a>
+        class="drawer-link font-display text-2xl sm:text-3xl font-medium text-white hover:text-green-700 hover:translate-x-2 transition-transform">Quality</a>
       <a href="#certifications"
-        class="drawer-link font-display text-4xl sm:text-5xl font-medium text-white hover:text-green-700 hover:translate-x-2 transition-transform">Certifications</a>
+        class="drawer-link font-display text-2xl sm:text-3xl font-medium text-white hover:text-green-700 hover:translate-x-2 transition-transform">Certifications</a>
       <a href="#contact"
-        class="drawer-link font-display text-4xl sm:text-5xl font-medium text-white hover:text-green-700 hover:translate-x-2 transition-transform">Contact</a>
+        class="drawer-link font-display text-2xl sm:text-3xl font-medium text-white hover:text-green-700 hover:translate-x-2 transition-transform">Contact</a>
+      <a href="admin.html"
+        class="drawer-link font-display text-2xl sm:text-3xl font-medium text-white hover:text-green-700 hover:translate-x-2 transition-transform">Admin Login</a>
     </nav>
 
     <div class="max-w-7xl mx-auto w-full flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-white/15">
@@ -280,7 +286,7 @@
           </div>
         </div>
 
-        <div
+        <div id="products-grid"
           class="gsap-card-grid flex lg:grid lg:grid-cols-4 gap-6 overflow-x-auto no-scrollbar pb-4 snap-x snap-mandatory">
 
           <article data-category="Allopathy"
@@ -655,8 +661,7 @@
           </div>
 
           <div class="gsap-card lg:col-span-7">
-            <form
-              onsubmit="event.preventDefault(); document.getElementById('query-success').classList.remove('hidden'); this.reset();"
+            <form id="contact-form"
               class="bg-[#FAF9F6] rounded-3xl p-6 sm:p-8 border border-zinc-200 space-y-5">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
@@ -734,6 +739,7 @@
               <a href="#about" class="hover:text-green-700 transition-all duration-300 hover:translate-x-1.5">About</a>
               <a href="#quality" class="hover:text-green-700 transition-all duration-300 hover:translate-x-1.5">Quality</a>
               <a href="#contact" class="hover:text-green-700 transition-all duration-300 hover:translate-x-1.5">Contact</a>
+              <a href="admin.html" class="hover:text-green-700 transition-all duration-300 hover:translate-x-1.5">Admin Login</a>
             </div>
 
             <div class="w-px bg-green-800" aria-hidden="true"></div>
@@ -856,8 +862,7 @@
 
       <ul id="req-items-list" class="space-y-2 max-h-36 overflow-y-auto mb-4 text-xs"></ul>
 
-      <form
-        onsubmit="event.preventDefault(); document.getElementById('modal-sent').classList.remove('hidden'); this.reset();"
+      <form id="req-form"
         class="space-y-3">
         <input type="text" required placeholder="Your Name / Pharmacy"
           class="w-full px-4 py-3 rounded-xl bg-[#FAF9F6] border border-zinc-300 text-sm focus:outline-none focus:border-[#246B5A]" />
@@ -1167,6 +1172,111 @@
     };
 
     document.getElementById('open-req-btn')?.addEventListener('click', window.openEnquiryModal);
+  </script>
+
+  <script type="module">
+    import { db } from './firebase-config.js';
+    import { collection, addDoc, doc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const escAttr = (str) =>
+      String(str || '').replace(/&/g, '&amp;').replace(/'/g, '&#39;').replace(/"/g, '&quot;');
+
+    // 1. Admin Panel-ல் இருந்து Live Products-ஐ 4-Column Grid-ல் காட்டுதல்
+    const productsGrid = document.getElementById('products-grid');
+    onSnapshot(query(collection(db, 'products'), orderBy('createdAt', 'desc')), (snap) => {
+      if (snap.empty || !productsGrid) return;
+
+      productsGrid.innerHTML = snap.docs.map((docSnap) => {
+        const p = docSnap.data();
+        const isAyurveda = p.category === 'Ayurveda';
+        const badgeBg = isAyurveda ? 'bg-[#f38021]' : 'bg-[#246B5A]';
+        const boxBorder = isAyurveda ? 'border-amber-200' : 'border-zinc-200';
+        const subColor = isAyurveda ? 'text-amber-800' : 'text-zinc-500';
+        const qtyColor = isAyurveda ? 'text-amber-700' : 'text-[#246B5A]';
+
+        return `
+          <article data-category="${escAttr(p.category)}"
+            class="gsap-card product-item min-w-[285px] sm:min-w-[310px] lg:min-w-0 snap-start flex flex-col justify-between">
+            <div>
+              <div class="h-64 rounded-2xl bg-[#F4F5F4] p-4 flex flex-col justify-between mb-5">
+                <span class="self-start px-3 py-1 rounded-full ${badgeBg} text-white text-[10px] font-bold uppercase tracking-wider">
+                  ${p.category.toUpperCase()}
+                </span>
+                <div class="my-auto mx-auto w-40 bg-white rounded-xl shadow-sm border ${boxBorder} p-3.5 text-zinc-900">
+                  <span class="inline-block px-2 py-0.5 rounded ${badgeBg} text-white text-[10px] font-bold">Ozora</span>
+                  <div class="font-display font-semibold text-base leading-tight mt-2">${p.boxTitle}</div>
+                  <div class="text-[9px] ${subColor} uppercase mt-1">${p.boxSub}</div>
+                  <div class="text-[10px] font-semibold ${qtyColor} mt-2">${p.boxQty}</div>
+                </div>
+              </div>
+              <h3 class="font-display text-lg font-semibold text-white">${p.title}</h3>
+              <p class="text-xs text-white/80 mt-1 mb-4">${p.pack}</p>
+            </div>
+            <div class="space-y-4">
+              <button type="button"
+                onclick="openProductModal('${escAttr(p.title)}', '${escAttr(p.category.toUpperCase())}', '${escAttr(p.pack)}', '${escAttr(p.description)}')"
+                class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-white border-b border-white/70 pb-1 hover:border-white cursor-pointer">
+                <span>VIEW DETAILS</span><span>&rarr;</span>
+              </button>
+              <button type="button" onclick="addToRequirement('${escAttr(p.title)} (${escAttr(p.pack)})')"
+                class="w-full py-3 px-4 rounded-xl border border-white/30 hover:bg-white hover:text-[#246B5A] text-xs font-semibold text-white transition-colors cursor-pointer">
+                + Add to Requirement
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    });
+
+    // 2. About Counters (50+, 100%, 1200+) விவரங்களை Admin Panel-ல் இருந்து லைவ்வாக மாற்றுதல்
+    onSnapshot(doc(db, 'settings', 'general'), (snap) => {
+      if (!snap.exists()) return;
+      const d = snap.data();
+      const counters = document.querySelectorAll('.gsap-counter');
+      const values = [d.formulations, d.labTested, d.clinics];
+      counters.forEach((el, idx) => {
+        if (values[idx] !== undefined) {
+          const suffix = el.getAttribute('data-suffix') || '';
+          el.setAttribute('data-target', values[idx]);
+          el.textContent = Number(values[idx]).toLocaleString() + suffix;
+        }
+      });
+    });
+
+    // 3. Contact Form தகவல்களை சேமித்த பிறகே Form-ஐ Reset செய்தல்
+    document.getElementById('contact-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      await addDoc(collection(db, 'enquiries'), {
+        source: 'Contact Form',
+        name: document.getElementById('sender-name').value.trim(),
+        contact: document.getElementById('sender-email').value.trim(),
+        queryType: document.getElementById('query-type').value,
+        message: document.getElementById('query-message').value.trim(),
+        status: 'New',
+        createdAt: serverTimestamp(),
+      });
+      document.getElementById('query-success')?.classList.remove('hidden');
+      form.reset();
+    });
+
+    // 4. Requirement Modal தகவல்களை சேமித்த பிறகே Form-ஐ Reset செய்தல்
+    document.getElementById('req-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const inputs = form.querySelectorAll('input');
+      await addDoc(collection(db, 'enquiries'), {
+        source: 'Requirement List',
+        name: inputs[0]?.value.trim() || '',
+        contact: inputs[1]?.value.trim() || '',
+        queryType: 'Product Requirement List',
+        message: document.getElementById('req-message-box').value.trim(),
+        status: 'New',
+        createdAt: serverTimestamp(),
+      });
+      document.getElementById('modal-sent')?.classList.remove('hidden');
+      form.reset();
+    });
   </script>
 
 </body>
