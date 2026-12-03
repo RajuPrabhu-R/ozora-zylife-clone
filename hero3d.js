@@ -748,7 +748,8 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { gsap, reduced } from './motion.js';
+import { gsap, reduced } from './constants/motion.js';
+import heroModelUrl from './models/HeroModel.glb?url';
 
 const isMobile = () => window.innerWidth <= 900;
 
@@ -908,7 +909,7 @@ function fallbackHero(extS) {
   return { S: extS || makeHeroState(), destroy() {} };
 }
 
-export function createHero(canvas, hero, extS) {
+export function createHero(canvas, hero, extS, onReady) {
   const isMob = isMobile();
   const lowEnd = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
 
@@ -926,8 +927,13 @@ export function createHero(canvas, hero, extS) {
   }
 
   let contextLost = false;
-  const onContextLost = (e) => { e.preventDefault(); contextLost = true; };
-  const onContextRestored = () => { contextLost = false; };
+  const onContextLost = (e) => {
+    e.preventDefault();
+    contextLost = true;
+  };
+  const onContextRestored = () => {
+    contextLost = false;
+  };
   canvas.addEventListener('webglcontextlost', onContextLost, false);
   canvas.addEventListener('webglcontextrestored', onContextRestored, false);
 
@@ -937,7 +943,7 @@ export function createHero(canvas, hero, extS) {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.shadowMap.enabled = !lowEnd;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.localClippingEnabled = true; // Required for shattering the tablet into pieces
+  renderer.localClippingEnabled = true;
 
   const scene = new THREE.Scene();
   const backdropTex = buildBackdropTexture();
@@ -956,9 +962,9 @@ export function createHero(canvas, hero, extS) {
   const stage = new THREE.Group();
   scene.add(rig, stage);
 
-  const GREEN = new THREE.Color('#277161'); //#277161
-  const ORANGE = new THREE.Color('#f38021'); //#f38021
-  const WHITE = new THREE.Color('#ff0000');
+  const GREEN = new THREE.Color('#277161');
+  const ORANGE = new THREE.Color('#f38021');
+  const WHITE = new THREE.Color('#ffffff');
 
   /* ---------------- Three-Point Studio Lighting ---------------- */
   const key = new THREE.DirectionalLight('#ffffff', 1.6);
@@ -1000,6 +1006,7 @@ export function createHero(canvas, hero, extS) {
   contact.renderOrder = 1;
   stage.add(contact);
 
+  /* ---------------- Custom Paracetamol Model (6-Piece Shatter) ---------------- */
   const tabletWrap = new THREE.Group();
   cap.add(tabletWrap);
 
@@ -1010,7 +1017,7 @@ export function createHero(canvas, hero, extS) {
 
   const loader = new GLTFLoader();
   loader.load(
-    './assets/scene (3).glb',
+    heroModelUrl,
     (gltf) => {
       const model = gltf.scene;
       const meshBox = new THREE.Box3();
@@ -1058,12 +1065,13 @@ export function createHero(canvas, hero, extS) {
           clone.position.set(0, 0, 0);
           clone.quaternion.identity();
           clone.scale.set(1, 1, 1);
+
           const oldMat = origMesh.material;
           const baseColor = oldMat?.color ? oldMat.color.clone() : new THREE.Color('#f7f7f4');
           const isScoreBar = baseColor.r < 0.75 && baseColor.g < 0.75;
 
           const pieceMat = new THREE.MeshPhysicalMaterial({
-            color: isScoreBar ? new THREE.Color('#e4e5e4') : new THREE.Color('#faf9f5'), //a3a8a5, //faf9f5
+            color: isScoreBar ? new THREE.Color('#e4e5e4') : new THREE.Color('#faf9f5'),
             roughness: isScoreBar ? 0.85 : 0.62,
             metalness: 0.0,
             roughnessMap: powderGrainTex,
@@ -1106,9 +1114,11 @@ export function createHero(canvas, hero, extS) {
           ),
         });
       }
+
+      onReady?.();
     },
     undefined,
-    (err) => console.error('[hero3d] Failed to load assets/scene (3).glb:', err)
+    (err) => console.error('[hero3d] Failed to load HeroModel.glb:', err)
   );
 
   /* ---------------- Granules: Pellets + Micro-Tablets ---------------- */
@@ -1175,7 +1185,7 @@ export function createHero(canvas, hero, extS) {
     cap.add(mesh);
   }
 
-  /* ---------------- Cellular Core & Orbital Rings Coordinates ---------------- */
+  /* ---------------- Three-Ring Atomic Structure Coordinates ---------------- */
   const inside = new Array(N);
   const burst = new Array(N);
   const helix = [];
@@ -1184,16 +1194,17 @@ export function createHero(canvas, hero, extS) {
   const helixScl = [];
   const helixTint = [];
 
-  const coreCount = Math.floor(N * 0.65); // 100% of N are core particles 0.65
-  const ringCount = N - coreCount;
+  const coreCount = Math.floor(N * 0.42);
+  const ringTotal = N - coreCount;
 
+  // 1. Tight Central Nucleus Sphere
   const goldenRatio = (1 + Math.sqrt(5)) / 2;
-  const coreRadius = 1.15;
+  const coreRadius = 0.72;
 
   for (let i = 0; i < coreCount; i++) {
     const theta = (2 * Math.PI * i) / goldenRatio;
     const phi = Math.acos(1 - (2 * (i + 0.5)) / coreCount);
-    const r = coreRadius * (0.85 + 0.2 * hash(i * 3.1));
+    const r = coreRadius * (0.65 + 0.35 * hash(i * 3.1));
 
     const p = new THREE.Vector3(
       r * Math.sin(phi) * Math.cos(theta),
@@ -1202,29 +1213,42 @@ export function createHero(canvas, hero, extS) {
     );
 
     helix.push(p);
-    helixTint.push(i % 4 === 0 ? ORANGE : i % 2 === 0 ? GREEN : WHITE);
-    helixScl.push(1.1 + 0.35 * hash(i * 1.7));
+    helixTint.push(i % 3 === 0 ? ORANGE : i % 2 === 0 ? GREEN : WHITE);
+    helixScl.push(1.15 + 0.35 * hash(i * 1.7));
   }
 
-  for (let i = 0; i < ringCount; i++) {
-    const isRingTwo = i % 2 === 0;
-    const angle = (i / ringCount) * Math.PI * 2;
-    const ringRadius = isRingTwo ? 1.85 : 2.15;
-    const spread = (hash(i * 5.3) - 0.5) * 0.14;
+  // 2. Three Intersecting Orbital Rings (angled at 0°, 60°, and 120°)
+  const ringTilts = [
+    new THREE.Euler(0.35, 0.0, 0.25),
+    new THREE.Euler(0.35, Math.PI / 3, -0.55),
+    new THREE.Euler(-0.45, (Math.PI * 2) / 3, 0.5),
+  ];
+  const ringColors = [GREEN, ORANGE, GREEN];
+
+  for (let i = 0; i < ringTotal; i++) {
+    const ringIdx = i % 3;
+    const idxInRing = Math.floor(i / 3);
+    const countInRing = Math.ceil(ringTotal / 3);
+
+    const angle = (idxInRing / countInRing) * Math.PI * 2;
+    const radiusX = 2.05;
+    const radiusZ = 1.65;
+    const spread = (hash(i * 5.3) - 0.5) * 0.09;
 
     const p = new THREE.Vector3(
-      Math.cos(angle) * (ringRadius + spread),
-      spread * 0.8,
-      Math.sin(angle) * (ringRadius + spread)
+      Math.cos(angle) * (radiusX + spread),
+      spread * 0.6,
+      Math.sin(angle) * (radiusZ + spread)
     );
 
-    p.applyEuler(new THREE.Euler(isRingTwo ? 0.55 : -0.45, 0, isRingTwo ? 0.35 : -0.35));
+    p.applyEuler(ringTilts[ringIdx]);
 
     helix.push(p);
-    helixTint.push(isRingTwo ? ORANGE : GREEN);
-    helixScl.push(1.25);
+    helixTint.push(idxInRing % 7 === 0 ? WHITE : ringColors[ringIdx]);
+    helixScl.push(idxInRing % 7 === 0 ? 1.55 : 1.15);
   }
 
+  // 3. Initial inside & burst positions
   for (let i = 0; i < N; i++) {
     const r = Math.sqrt(Math.random()) * 0.55;
     const a = Math.random() * Math.PI * 2;
@@ -1242,6 +1266,7 @@ export function createHero(canvas, hero, extS) {
   if (grains.instanceColor) grains.instanceColor.needsUpdate = true;
   if (tabs.instanceColor) tabs.instanceColor.needsUpdate = true;
 
+  /* ---------------- Interactivity: Hover, Click-Shatter, Drag-Spin & Repulsion ---------------- */
   const S = extS || makeHeroState();
   const raycaster = new THREE.Raycaster();
   const mouseNDC = new THREE.Vector2(-99, -99);
@@ -1324,8 +1349,11 @@ export function createHero(canvas, hero, extS) {
   window.addEventListener('pointerup', onPointerUp);
   canvas.addEventListener('pointerleave', onPointerLeave);
 
+  /* ---------------- Animation Loop ---------------- */
   const m = new THREE.Matrix4();
   const q = new THREE.Quaternion();
+  const worldQ = new THREE.Quaternion();
+  const worldPos = new THREE.Vector3();
   const v = new THREE.Vector3();
   const sv = new THREE.Vector3();
   const tmp = new THREE.Vector3();
@@ -1346,8 +1374,7 @@ export function createHero(canvas, hero, extS) {
     rig.rotation.y = interact.ptrX * 0.45;
     rig.rotation.x = interact.ptrY * 0.3;
 
-    //Hover Effect: Scale up the tablet when hovered, scale down when not hovered
-    const targetHoverScale = interact.isHovered ? 1.0 : 1.0;
+    const targetHoverScale = interact.isHovered ? 1.06 : 1.0;
     interact.hoverScale += (targetHoverScale - interact.hoverScale) * 0.12;
 
     rig.position.x = S.shiftX;
@@ -1362,7 +1389,7 @@ export function createHero(canvas, hero, extS) {
     const sIntro = ease(S.intro);
     cap.scale.setScalar((0.0001 + sIntro) * interact.hoverScale);
 
-    // Shatter & disperse the 6 tablet pieces
+    // Shatter & disperse the 6 tablet pieces with world-space locked clipping planes
     const activeOpen = Math.min(1, S.open + interact.clickBurst * 0.65);
     const activeBurst = Math.min(1, S.burst + interact.clickBurst);
 
@@ -1381,14 +1408,22 @@ export function createHero(canvas, hero, extS) {
       );
       p.group.scale.setScalar(pieceScale);
 
+      p.group.updateWorldMatrix(true, false);
+      p.group.getWorldPosition(worldPos);
+      p.group.getWorldQuaternion(worldQ);
+
       p.planes[0].normal
-        .set(-Math.sin((i / PIECE_COUNT) * Math.PI * 2), 0, Math.cos((i / PIECE_COUNT) * Math.PI * 2));
+        .set(-Math.sin((i / PIECE_COUNT) * Math.PI * 2), 0, Math.cos((i / PIECE_COUNT) * Math.PI * 2))
+        .applyQuaternion(worldQ);
+      p.planes[0].constant = -p.planes[0].normal.dot(worldPos);
 
       p.planes[1].normal
-        .set(Math.sin(((i + 1) / PIECE_COUNT) * Math.PI * 2), 0, -Math.cos(((i + 1) / PIECE_COUNT) * Math.PI * 2));
+        .set(Math.sin(((i + 1) / PIECE_COUNT) * Math.PI * 2), 0, -Math.cos(((i + 1) / PIECE_COUNT) * Math.PI * 2))
+        .applyQuaternion(worldQ);
+      p.planes[1].constant = -p.planes[1].normal.dot(worldPos);
     }
 
-    // Particles burst & morph into Cellular Core + Orbital Rings
+    // Particles burst & morph into the Three-Ring Atomic Structure
     const granular = activeBurst > 0.001 || S.helix > 0.001;
     grains.visible = granular;
     tabs.visible = granular;
@@ -1514,3 +1549,4 @@ export function createHero(canvas, hero, extS) {
     },
   };
 }
+ 
