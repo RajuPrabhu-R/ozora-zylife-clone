@@ -64,7 +64,7 @@ import Lenis from 'lenis';
 
       lenis.on('scroll', ScrollTrigger.update);
       gsap.ticker.add((time) => {
-        lenis.raf(time * 1000);
+        lenis.raf(time * 400);
       });
       gsap.ticker.lagSmoothing(0);
     }

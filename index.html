@@ -19,7 +19,13 @@
       --font-display: "Clash Display", "Poppins", sans-serif;
       --font-sans: "Switzer", "Poppins", sans-serif;
     } */
+
+    .marquee-item-content{
+      background: #000;
+      color: #fff;
+    }
   </style>
+
 
 
 
@@ -153,11 +159,7 @@
           class="relative z-10 max-w-7xl mx-auto h-full px-5 sm:px-8 flex flex-col justify-end pb-12 lg:justify-center lg:pb-0 pointer-events-none">
 
           <div id="hero-copy-1" class="max-w-2xl pointer-events-auto">
-            <p
-              class="hero-stagger inline-flex items-center gap-2 uppercase text-xs font-semibold tracking-widest text-[#277161] bg-white/90 border border-zinc-200/80 px-3.5 py-1.5 rounded-full mb-4 shadow-2xs">
-              <span class="w-2 h-2 rounded-full bg-[#f38021]"></span>
-              Ozoro Zylife
-            </p>
+            
 
             <h1
               class="hero-stagger font-display text-4xl sm:text-6xl lg:text-[5rem] font-medium tracking-tight text-zinc-900 leading-[1.04]">
@@ -200,6 +202,30 @@
         </div>
       </div>
     </section>
+
+    <!-- <section id="marquee-offer" class="bg-zinc-950 py-8 overflow-hidden border-y border-white/10" aria-label="Healthcare Systems Ticker">
+      <div id="marquee-item" class="animate-marquee flex items-center gap-10 whitespace-nowrap">
+        <span id="marquee-text" class="text-3xl sm:text-5xl font-display text-white flex items-center gap-6"><span
+            class="w-3 h-3 rounded-full bg-[#f38021]"></span></span>
+        <span id="marquee-text" class="text-3xl sm:text-5xl font-display text-white flex items-center gap-6"><span
+            class="w-3 h-3 rounded-full bg-[#277161]"></span></span>
+        <span id="marquee-text" class="text-3xl sm:text-5xl font-display text-white flex items-center gap-6"><span
+            class="w-3 h-3 rounded-full bg-[#f38021]"></span></span>
+        <span id="marquee-text" class="text-3xl sm:text-5xl font-display text-white flex items-center gap-6"><span
+            class="w-3 h-3 rounded-full bg-[#277161]"></span></span>
+        <span id="marquee-text" class="text-3xl sm:text-5xl font-display text-white flex items-center gap-6"><span
+            class="w-3 h-3 rounded-full bg-[#f38021]"></span></span>
+        <span id="marquee-text" class="text-3xl sm:text-5xl font-display text-white flex items-center gap-6"><span
+            class="w-3 h-3 rounded-full bg-[#277161]"></span></span>
+        <span id="marquee-text" class="text-3xl sm:text-5xl font-display text-white flex items-center gap-6"><span
+            class="w-3 h-3 rounded-full bg-[#f38021]"></span></span>
+        <span id="marquee-text"  class="text-3xl sm:text-5xl font-display text-white flex items-center gap-6"><span
+            class="w-3 h-3 rounded-full bg-[#277161]"></span></span>
+      </div>
+    </section> -->
+
+    <div id="marquee-offer" class="bg-[#277161] h-40 flex justify-center items-center space-x-10">
+    </div>
 
     <section id="systems" class="py-20 sm:py-28 bg-white border-t border-zinc-200/70 scroll-mt-20">
       <div class="max-w-7xl mx-auto px-5 sm:px-8">
@@ -451,7 +477,6 @@
       </div>
     </section>
 
-    <!-- About Ozoro Zylife -->
     <section id="about" class="py-20 sm:py-28 bg-[#FAF9F6] border-t border-zinc-200/80 scroll-mt-20">
       <div class="max-w-7xl mx-auto px-5 sm:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -470,7 +495,7 @@
             </p>
           </div>
 
-          <div class="gsap-card-grid lg:col-span-6 grid grid-cols-2 gap-5">
+          <div class="gsap-card-grid lg:col-span-6 grid grid-cols-2 gap-5" id="about-counter">
             <div class="gsap-card rounded-2xl bg-white border border-zinc-200 p-6">
               <div class="font-display text-3xl sm:text-4xl font-semibold text-green-800">
                 <span class="gsap-counter" data-target="50" data-suffix="+">0</span>
@@ -494,6 +519,8 @@
               <div class="text-sm text-zinc-600 mt-1">Medical Inquiry Support</div>
             </div>
           </div>
+
+          <!-- <div id="about-counter" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div> -->
         </div>
       </div>
     </section>
@@ -583,26 +610,7 @@
     </section>
 
     <!-- Smooth Infinite Ticker Strip -->
-    <section class="bg-zinc-950 py-8 overflow-hidden border-y border-white/10" aria-label="Healthcare Systems Ticker">
-      <div class="animate-marquee flex items-center gap-10 whitespace-nowrap">
-        <span class="text-3xl sm:text-5xl font-display text-white flex items-center gap-6"><span
-            class="w-3 h-3 rounded-full bg-[#f38021]"></span>Allopathy</span>
-        <span class="text-3xl sm:text-5xl font-display text-white flex items-center gap-6"><span
-            class="w-3 h-3 rounded-full bg-[#277161]"></span>Ayurveda</span>
-        <span class="text-3xl sm:text-5xl font-display text-white flex items-center gap-6"><span
-            class="w-3 h-3 rounded-full bg-[#f38021]"></span>Allopathy</span>
-        <span class="text-3xl sm:text-5xl font-display text-white flex items-center gap-6"><span
-            class="w-3 h-3 rounded-full bg-[#277161]"></span>Ayurveda</span>
-        <span class="text-3xl sm:text-5xl font-display text-white flex items-center gap-6"><span
-            class="w-3 h-3 rounded-full bg-[#f38021]"></span>Allopathy</span>
-        <span class="text-3xl sm:text-5xl font-display text-white flex items-center gap-6"><span
-            class="w-3 h-3 rounded-full bg-[#277161]"></span>Ayurveda</span>
-        <span class="text-3xl sm:text-5xl font-display text-white flex items-center gap-6"><span
-            class="w-3 h-3 rounded-full bg-[#f38021]"></span>Allopathy</span>
-        <span class="text-3xl sm:text-5xl font-display text-white flex items-center gap-6"><span
-            class="w-3 h-3 rounded-full bg-[#277161]"></span>Ayurveda</span>
-      </div>
-    </section>
+    
 
     <!-- <section class="py-20 sm:py-28 bg-[#F38021] text-zinc-950">
       <div class="max-w-7xl mx-auto px-5 sm:px-8">
@@ -825,7 +833,7 @@
       </button>
       <span class="text-xs font-semibold uppercase tracking-widest text-[#246B5A]">Regulatory Compliance</span>
       <h3 class="font-display text-2xl font-semibold text-zinc-950 mt-1 mb-4">Certifications &amp; Licences</h3>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm mb-6">
+      <div id="certificates-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm mb-2" aria-live="polite">
         <div class="p-4 rounded-2xl bg-[#FAF9F6] border border-zinc-200">
           <div class="font-bold text-[#246B5A]">&check; WHO-GMP Certified</div>
           <p class="text-xs text-zinc-600 mt-1">Good Manufacturing Practice audited production.</p>
@@ -843,6 +851,7 @@
           <p class="text-xs text-zinc-600 mt-1">Good Laboratory Practice batch testing.</p>
         </div>
       </div>
+      <p id="certificates-load-error" class="hidden text-xs text-red-600 mb-4" role="status"></p>
       <a href="https://wa.me/918686812738?text=Hello%20Ozora%20Zylife%2C%20please%20share%20your%20certification%20documents."
         target="_blank" rel="noopener noreferrer"
         class="w-full inline-flex items-center justify-center py-3.5 rounded-full bg-[#246B5A] text-white text-sm font-semibold">
@@ -890,16 +899,19 @@
   </div>
 
   <script type="module">
-    import Lenis from 'lenis';
-    import { gsap, ScrollTrigger, reduced } from './motion.js';
-    import { createHero } from './hero3d.js';
+  import Lenis from 'lenis';
+  import { gsap, ScrollTrigger, reduced } from './motion.js';
+  import { createHero } from './hero3d.js';
 
-    const track = document.getElementById('home');
-    const viewport = document.getElementById('hero-viewport');
-    const canvas = document.getElementById('hero-canvas');
+  // --- 1. 3D Hero & Responsive Offset ---
+  const track = document.getElementById('home');
+  const viewport = document.getElementById('hero-viewport');
+  const canvas = document.getElementById('hero-canvas');
 
+  let S = null;
+  if (canvas && viewport) {
     const hero3d = createHero(canvas, viewport);
-    const { S } = hero3d;
+    S = hero3d.S;
 
     const applyResponsiveOffset = () => {
       const desktop = window.innerWidth >= 1024;
@@ -908,56 +920,79 @@
     };
     applyResponsiveOffset();
     window.addEventListener('resize', applyResponsiveOffset);
+  }
 
-    let lenis = null;
-    if (!reduced) {
-      lenis = new Lenis({
-        duration: 1.25,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        smoothWheel: true,
-        touchMultiplier: 1.5,
-      });
+  // --- 2. Lenis Smooth Scroll ---
+  let lenis = null;
+  if (!reduced) {
+    lenis = new Lenis({
+      duration: 1.25,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      touchMultiplier: 1.5,
+    });
 
-      lenis.on('scroll', ScrollTrigger.update);
-      gsap.ticker.add((time) => {
-        lenis.raf(time * 1000);
-      });
-      gsap.ticker.lagSmoothing(0);
-    }
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => {
+      lenis.raf(time * 1000);
+    });
+    gsap.ticker.lagSmoothing(0);
+  }
 
-    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-      anchor.addEventListener('click', (e) => {
-        const targetId = anchor.getAttribute('href');
-        if (!targetId || targetId === '#') return;
-        const targetEl = document.querySelector(targetId);
-        if (targetEl) {
-          e.preventDefault();
-          if (lenis) {
-            lenis.scrollTo(targetEl, { offset: 0, duration: 1.25 });
-          } else {
-            targetEl.scrollIntoView({ behavior: 'smooth' });
-          }
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      const targetId = anchor.getAttribute('href');
+      if (!targetId || targetId === '#') return;
+      const targetEl = document.querySelector(targetId);
+      if (targetEl) {
+        e.preventDefault();
+        if (lenis) {
+          lenis.scrollTo(targetEl, { offset: 0, duration: 1.25 });
+        } else {
+          targetEl.scrollIntoView({ behavior: 'smooth' });
         }
-      });
+      }
     });
+  });
 
-    gsap.to('#scroll-progress', {
-      scaleX: 1,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: document.body,
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: 0.2,
-      },
-    });
+  // --- 3. Infinite Marquee with Hover Pause/Resume ---
+  const marquee = document.getElementById('marquee');
+  const marqueeViewport = document.getElementById('marquee-viewport');
+  if (marquee && marqueeViewport) {
+    const marqueeWidth = marquee.scrollWidth;
+    const viewportWidth = marqueeViewport.offsetWidth || marquee.offsetWidth;
+    const distance = marqueeWidth + viewportWidth;
+    const duration = distance / 400; // pixels per second
 
-    ScrollTrigger.create({
-      start: 40,
-      onEnter: () => document.getElementById('site-header')?.classList.add('shadow-sm'),
-      onLeaveBack: () => document.getElementById('site-header')?.classList.remove('shadow-sm'),
-    });
+    const marqueeTl = gsap.timeline({ repeat: -1, defaults: { ease: 'none' } });
+    marqueeTl.fromTo(
+      marquee,
+      { x: viewportWidth },
+      { x: -marqueeWidth, duration }
+    );
 
+    marqueeViewport.addEventListener('mouseenter', () => marqueeTl.pause());
+    marqueeViewport.addEventListener('mouseleave', () => marqueeTl.play());
+  }
+
+  gsap.to('#scroll-progress', {
+    scaleX: 1,
+    ease: 'none',
+    scrollTrigger: {
+      trigger: document.body,
+      start: 'top top',
+      end: 'bottom bottom',
+      scrub: 0.2,
+    },
+  });
+
+  ScrollTrigger.create({
+    start: 40,
+    onEnter: () => document.getElementById('site-header')?.classList.add('shadow-sm'),
+    onLeaveBack: () => document.getElementById('site-header')?.classList.remove('shadow-sm'),
+  });
+
+  if (S) {
     if (reduced) {
       S.intro = 1;
     } else {
@@ -975,7 +1010,7 @@
         .from(
           '.hero-stagger',
           {
-            y: 32,
+            y: 12,
             opacity: 0,
             duration: 0.85,
             stagger: 0.12,
@@ -985,300 +1020,534 @@
         );
     }
 
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: track,
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: 0.9,
-      },
+    if (track) {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: track,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.9,
+        },
+      });
+
+      tl.to(S, { spin: Math.PI * 0.5, open: 1, burst: 1, duration: 1.2, ease: 'power2.inOut' }, 0)
+        .to('#hero-copy-1', { autoAlpha: 0, y: -28, duration: 0.45, ease: 'power2.in' }, 0.12)
+        .to(S, { hide: 1, helix: 1, hz: -0.22, camZ: 10.5, duration: 1.2, ease: 'power2.inOut' }, 1.15)
+        .to('#hero-copy-2', { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power3.out' }, 1.45);
+    }
+  }
+
+  // --- 6. Section Headers & Card Grids ---
+  if (!reduced) {
+    gsap.utils.toArray('.gsap-header').forEach((header) => {
+      gsap.from(header.children, {
+        y: 30,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.1,
+        ease: 'power3.out',
+        clearProps: 'transform',
+        scrollTrigger: {
+          trigger: header,
+          start: 'top 85%',
+          once: true,
+        },
+      });
     });
 
-    tl.to(S, { spin: Math.PI * 0.5, open: 1, burst: 1, duration: 1.2, ease: 'power2.inOut' }, 0)
-      .to('#hero-copy-1', { autoAlpha: 0, y: -28, duration: 0.45, ease: 'power2.in' }, 0.12)
-      .to(S, { hide: 1, helix: 1, hz: -0.22, camZ: 10.5, duration: 1.2, ease: 'power2.inOut' }, 1.15)
-      .to('#hero-copy-2', { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power3.out' }, 1.45);
-
-    if (!reduced) {
-      gsap.utils.toArray('.gsap-header').forEach((header) => {
-        gsap.from(header.children, {
-          y: 30,
-          opacity: 0,
-          duration: 0.8,
-          stagger: 0.1,
-          ease: 'power3.out',
-          clearProps: 'transform',
-          scrollTrigger: {
-            trigger: header,
-            start: 'top 85%',
-            once: true,
-          },
-        });
+    gsap.utils.toArray('.gsap-card-grid').forEach((grid) => {
+      const cards = grid.querySelectorAll('.gsap-card');
+      if (!cards.length) return;
+      gsap.from(cards, {
+        y: 40,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.12,
+        ease: 'power3.out',
+        clearProps: 'transform',
+        scrollTrigger: {
+          trigger: grid,
+          start: 'top 83%',
+          once: true,
+        },
       });
+    });
+  }
 
-      gsap.utils.toArray('.gsap-card-grid').forEach((grid) => {
-        const cards = grid.querySelectorAll('.gsap-card');
-        gsap.from(cards, {
-          y: 40,
-          opacity: 0,
-          duration: 0.85,
-          stagger: 0.12,
-          ease: 'power3.out',
-          clearProps: 'transform',
-          scrollTrigger: {
-            trigger: grid,
-            start: 'top 83%',
-            once: true,
-          },
-        });
-      });
+  // --- 7. About Counters ---
+  const aboutCounters = gsap.utils.toArray('#about-counter .gsap-counter');
+  const counterAnimations = new Map();
 
-      gsap.utils.toArray('.gsap-counter').forEach((counter) => {
-        const target = Number(counter.getAttribute('data-target')) || 0;
-        const suffix = counter.getAttribute('data-suffix') || '';
-        const state = { val: 0 };
+  aboutCounters.forEach((counter) => {
+    const state = { value: 0, started: false };
+    const getTarget = () => Number(counter.getAttribute('data-target')) || 0;
+    const render = () => {
+      const suffix = counter.getAttribute('data-suffix') || '';
+      counter.textContent = Math.floor(state.value).toLocaleString() + suffix;
+    };
 
+    counterAnimations.set(counter, { state, render, getTarget });
+
+    if (reduced) {
+      state.value = getTarget();
+      render();
+      return;
+    }
+
+    ScrollTrigger.create({
+      trigger: counter.closest('.gsap-card-grid') || counter,
+      start: 'top 83%',
+      once: true,
+      onEnter: () => {
+        state.started = true;
         gsap.to(state, {
-          val: target,
+          value: getTarget(),
           duration: 1.6,
           ease: 'power3.out',
-          scrollTrigger: {
-            trigger: counter,
-            start: 'top 88%',
-            once: true,
-          },
-          onUpdate: () => {
-            counter.textContent = Math.floor(state.val).toLocaleString() + suffix;
-          },
+          onUpdate: render,
           onComplete: () => {
-            counter.textContent = target.toLocaleString() + suffix;
+            state.value = getTarget();
+            render();
           },
         });
-      });
-    } else {
-      document.querySelectorAll('.gsap-counter').forEach((counter) => {
-        const target = Number(counter.getAttribute('data-target')) || 0;
-        const suffix = counter.getAttribute('data-suffix') || '';
-        counter.textContent = target.toLocaleString() + suffix;
+      },
+    });
+  });
+
+  window.updateAboutCounterTargets = (values) => {
+    if (!Array.isArray(values)) return;
+    aboutCounters.forEach((counter, index) => {
+      if (values[index] === undefined || values[index] === null || values[index] === '') return;
+      const value = Number(values[index]);
+      if (!Number.isFinite(value)) return;
+
+      counter.setAttribute('data-target', String(value));
+      const animation = counterAnimations.get(counter);
+      if (!animation) return;
+
+      if (reduced) {
+        animation.state.value = value;
+        animation.render();
+      } else if (animation.state.started) {
+        gsap.killTweensOf(animation.state);
+        gsap.to(animation.state, {
+          value,
+          duration: 0.8,
+          ease: 'power3.out',
+          onUpdate: animation.render,
+          onComplete: () => {
+            animation.state.value = value;
+            animation.render();
+          },
+        });
+      }
+    });
+  };
+
+  // --- 8. Mobile Drawer ---
+  const menuDrawer = document.getElementById('menu-drawer');
+  document.getElementById('open-menu-btn')?.addEventListener('click', () => {
+    if (!menuDrawer) return;
+    menuDrawer.classList.remove('hidden');
+    menuDrawer.classList.add('flex');
+    gsap.to(menuDrawer, { opacity: 1, duration: 0.3, ease: 'power2.out' });
+    gsap.from('.drawer-link', { y: 24, opacity: 0, stagger: 0.05, duration: 0.4, ease: 'power3.out' });
+  });
+
+  const closeDrawer = () => {
+    if (!menuDrawer) return;
+    gsap.to(menuDrawer, {
+      opacity: 0,
+      duration: 0.25,
+      onComplete: () => {
+        menuDrawer.classList.add('hidden');
+        menuDrawer.classList.remove('flex');
+      },
+    });
+  };
+  document.getElementById('close-menu-btn')?.addEventListener('click', closeDrawer);
+  document.querySelectorAll('.drawer-link').forEach((link) => link.addEventListener('click', closeDrawer));
+
+  // --- 9. Product Filtering ---
+  window.activeCategory = 'All';
+  window.filterProducts = (category) => {
+    window.activeCategory = category;
+    document.querySelectorAll('.prod-filter').forEach((btn) => {
+      const isActive = btn.getAttribute('data-filter') === category;
+      btn.classList.toggle('bg-white', isActive);
+      btn.classList.toggle('text-[#246B5A]', isActive);
+      btn.classList.toggle('bg-white/15', !isActive);
+      btn.classList.toggle('text-white', !isActive);
+    });
+    document.querySelectorAll('.product-item').forEach((card) => {
+      const show = category === 'All' || card.getAttribute('data-category') === category;
+      card.style.display = show ? 'flex' : 'none';
+    });
+  };
+
+  // --- 10. Requirement List & Modals ---
+  window.reqList = [];
+  const syncReqUI = () => {
+    const badge = document.getElementById('req-badge');
+    const listEl = document.getElementById('req-items-list');
+    const box = document.getElementById('req-message-box');
+    const waLink = document.getElementById('req-wa-link');
+
+    if (badge) badge.textContent = String(window.reqList.length);
+
+    if (listEl) {
+      listEl.replaceChildren();
+      window.reqList.forEach((item, i) => {
+        const li = document.createElement('li');
+        li.className = 'flex items-center justify-between bg-[#FAF9F6] border border-zinc-200 px-3 py-2 rounded-xl';
+
+        const span = document.createElement('span');
+        span.textContent = item;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'text-red-600 font-semibold cursor-pointer';
+        btn.textContent = 'Remove';
+        btn.addEventListener('click', () => window.removeReq(i));
+
+        li.append(span, btn);
+        listEl.append(li);
       });
     }
 
-    // Mobile / Tablet Menu Drawer Animation
-    const menuDrawer = document.getElementById('menu-drawer');
-    document.getElementById('open-menu-btn')?.addEventListener('click', () => {
-      menuDrawer.classList.remove('hidden');
-      menuDrawer.classList.add('flex');
-      gsap.to(menuDrawer, { opacity: 1, duration: 0.3, ease: 'power2.out' });
-      gsap.from('.drawer-link', { y: 24, opacity: 0, stagger: 0.05, duration: 0.4, ease: 'power3.out' });
-    });
+    if (box) {
+      box.value = window.reqList.length ? `Requirement List:\n- ${window.reqList.join('\n- ')}` : '';
+    }
 
-    const closeDrawer = () => {
-      gsap.to(menuDrawer, {
-        opacity: 0,
-        duration: 0.25,
-        onComplete: () => {
-          menuDrawer.classList.add('hidden');
-          menuDrawer.classList.remove('flex');
-        },
-      });
-    };
-    document.getElementById('close-menu-btn')?.addEventListener('click', closeDrawer);
-    document.querySelectorAll('.drawer-link').forEach((link) => link.addEventListener('click', closeDrawer));
-
-    // Product Category Filter
-    window.filterProducts = (category) => {
-      document.querySelectorAll('.prod-filter').forEach((btn) => {
-        const isActive = btn.getAttribute('data-filter') === category;
-        btn.classList.toggle('bg-white', isActive);
-        btn.classList.toggle('text-[#246B5A]', isActive);
-        btn.classList.toggle('bg-white/15', !isActive);
-        btn.classList.toggle('text-white', !isActive);
-      });
-      document.querySelectorAll('.product-item').forEach((card) => {
-        const show = category === 'All' || card.getAttribute('data-category') === category;
-        card.style.display = show ? 'flex' : 'none';
-      });
-    };
-
-    // Modals & Requirement List
-    const reqList = [];
-    const syncReqUI = () => {
-      document.getElementById('req-badge').textContent = reqList.length;
-      const listEl = document.getElementById('req-items-list');
-      const box = document.getElementById('req-message-box');
-      if (reqList.length === 0) {
-        listEl.innerHTML = '';
-      } else {
-        listEl.innerHTML = reqList
-          .map(
-            (item, i) =>
-              `<li class="flex items-center justify-between bg-[#FAF9F6] border border-zinc-200 px-3 py-2 rounded-xl">
-                <span>${item}</span>
-                <button type="button" onclick="removeReq(${i})" class="text-red-600 font-semibold cursor-pointer">Remove</button>
-              </li>`
-          )
-          .join('');
-        box.value = `Requirement List:\n- ${reqList.join('\n- ')}`;
-      }
+    if (waLink) {
       const waText = encodeURIComponent(
-        reqList.length
-          ? `Hello Ozora Zylife, I would like to enquire about:\n- ${reqList.join('\n- ')}`
+        window.reqList.length
+          ? `Hello Ozora Zylife, I would like to enquire about:\n- ${window.reqList.join('\n- ')}`
           : 'Hello Ozora Zylife, I have an enquiry.'
       );
-      document.getElementById('req-wa-link').href = `https://wa.me/918686812738?text=${waText}`;
-    };
+      waLink.href = `https://wa.me/918686812738?text=${waText}`;
+    }
+  };
 
-    window.addToRequirement = (item) => {
-      if (!reqList.includes(item)) reqList.push(item);
-      syncReqUI();
-      window.openEnquiryModal();
-    };
+  window.addToRequirement = (item) => {
+    if (item && !window.reqList.includes(item)) window.reqList.push(item);
+    syncReqUI();
+    window.openEnquiryModal();
+  };
 
-    window.removeReq = (idx) => {
-      reqList.splice(idx, 1);
-      syncReqUI();
-    };
+  window.removeReq = (idx) => {
+    window.reqList.splice(idx, 1);
+    syncReqUI();
+  };
 
-    window.openProductModal = (title, badge, pack, desc) => {
-      document.getElementById('modal-title').textContent = title;
-      document.getElementById('modal-badge').textContent = badge;
-      document.getElementById('modal-pack').textContent = pack;
-      document.getElementById('modal-desc').textContent = desc;
-      document.getElementById('modal-add-btn').onclick = () => {
+  window.openProductModal = (title, badge, pack, desc) => {
+    const titleEl = document.getElementById('modal-title');
+    const badgeEl = document.getElementById('modal-badge');
+    const packEl = document.getElementById('modal-pack');
+    const descEl = document.getElementById('modal-desc');
+    const addBtn = document.getElementById('modal-add-btn');
+    const modal = document.getElementById('product-modal');
+
+    if (titleEl) titleEl.textContent = title;
+    if (badgeEl) badgeEl.textContent = badge;
+    if (packEl) packEl.textContent = pack;
+    if (descEl) descEl.textContent = desc;
+    if (addBtn) {
+      addBtn.onclick = () => {
         window.addToRequirement(`${title} (${pack})`);
         window.closeModal('product-modal');
       };
-      const m = document.getElementById('product-modal');
+    }
+    if (modal) {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+  };
+
+  window.openCertModal = () => {
+    const m = document.getElementById('cert-modal');
+    if (m) {
       m.classList.remove('hidden');
       m.classList.add('flex');
-    };
+    }
+  };
 
-    window.openCertModal = () => {
-      const m = document.getElementById('cert-modal');
+  window.openEnquiryModal = () => {
+    syncReqUI();
+    const m = document.getElementById('req-modal');
+    if (m) {
       m.classList.remove('hidden');
       m.classList.add('flex');
-    };
+    }
+  };
 
-    window.openEnquiryModal = () => {
-      syncReqUI();
-      const m = document.getElementById('req-modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    };
-
-    window.closeModal = (id) => {
-      const m = document.getElementById(id);
+  window.closeModal = (id) => {
+    const m = document.getElementById(id);
+    if (m) {
       m.classList.add('hidden');
       m.classList.remove('flex');
-    };
+    }
+  };
 
-    document.getElementById('open-req-btn')?.addEventListener('click', window.openEnquiryModal);
-  </script>
+  document.getElementById('open-req-btn')?.addEventListener('click', window.openEnquiryModal);
+</script>
 
-  <script type="module">
-    import { db } from './firebase-config.js';
-    import { collection, addDoc, doc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+<script type="module">
+  import { db } from './firebase-config.js';
+  import {
+    collection,
+    addDoc,
+    doc,
+    onSnapshot,
+    query,
+    orderBy,
+    serverTimestamp,
+  } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
-    const escAttr = (str) =>
-      String(str || '').replace(/&/g, '&amp;').replace(/'/g, '&#39;').replace(/"/g, '&quot;');
+  const productsGrid = document.getElementById('products-grid');
+  if (productsGrid) {
+    onSnapshot(
+      query(collection(db, 'products'), orderBy('createdAt', 'desc')),
+      (snap) => {
+        if (snap.empty) return;
+        productsGrid.replaceChildren();
 
-    // 1. Admin Panel-ல் இருந்து Live Products-ஐ 4-Column Grid-ல் காட்டுதல்
-    const productsGrid = document.getElementById('products-grid');
-    onSnapshot(query(collection(db, 'products'), orderBy('createdAt', 'desc')), (snap) => {
-      if (snap.empty || !productsGrid) return;
+        snap.docs.forEach((docSnap) => {
+          const p = docSnap.data();
+          const category = String(p.category || 'General');
+          const title = String(p.title || '');
+          const pack = String(p.pack || '');
+          const description = String(p.description || '');
+          const boxTitle = String(p.boxTitle || '');
+          const boxSub = String(p.boxSub || '');
+          const boxQty = String(p.boxQty || '');
 
-      productsGrid.innerHTML = snap.docs.map((docSnap) => {
-        const p = docSnap.data();
-        const isAyurveda = p.category === 'Ayurveda';
-        const badgeBg = isAyurveda ? 'bg-[#f38021]' : 'bg-[#246B5A]';
-        const boxBorder = isAyurveda ? 'border-amber-200' : 'border-zinc-200';
-        const subColor = isAyurveda ? 'text-amber-800' : 'text-zinc-500';
-        const qtyColor = isAyurveda ? 'text-amber-700' : 'text-[#246B5A]';
+          const isAyurveda = category === 'Ayurveda';
+          const badgeBg = isAyurveda ? 'bg-[#f38021]' : 'bg-[#246B5A]';
+          const boxBorder = isAyurveda ? 'border-amber-200' : 'border-zinc-200';
+          const subColor = isAyurveda ? 'text-amber-800' : 'text-zinc-500';
+          const qtyColor = isAyurveda ? 'text-amber-700' : 'text-[#246B5A]';
 
-        return `
-          <article data-category="${escAttr(p.category)}"
-            class="gsap-card product-item min-w-[285px] sm:min-w-[310px] lg:min-w-0 snap-start flex flex-col justify-between">
-            <div>
-              <div class="h-64 rounded-2xl bg-[#F4F5F4] p-4 flex flex-col justify-between mb-5">
-                <span class="self-start px-3 py-1 rounded-full ${badgeBg} text-white text-[10px] font-bold uppercase tracking-wider">
-                  ${p.category.toUpperCase()}
-                </span>
-                <div class="my-auto mx-auto w-40 bg-white rounded-xl shadow-sm border ${boxBorder} p-3.5 text-zinc-900">
-                  <span class="inline-block px-2 py-0.5 rounded ${badgeBg} text-white text-[10px] font-bold">Ozora</span>
-                  <div class="font-display font-semibold text-base leading-tight mt-2">${p.boxTitle}</div>
-                  <div class="text-[9px] ${subColor} uppercase mt-1">${p.boxSub}</div>
-                  <div class="text-[10px] font-semibold ${qtyColor} mt-2">${p.boxQty}</div>
-                </div>
-              </div>
-              <h3 class="font-display text-lg font-semibold text-white">${p.title}</h3>
-              <p class="text-xs text-white/80 mt-1 mb-4">${p.pack}</p>
-            </div>
-            <div class="space-y-4">
-              <button type="button"
-                onclick="openProductModal('${escAttr(p.title)}', '${escAttr(p.category.toUpperCase())}', '${escAttr(p.pack)}', '${escAttr(p.description)}')"
-                class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-white border-b border-white/70 pb-1 hover:border-white cursor-pointer">
-                <span>VIEW DETAILS</span><span>&rarr;</span>
-              </button>
-              <button type="button" onclick="addToRequirement('${escAttr(p.title)} (${escAttr(p.pack)})')"
-                class="w-full py-3 px-4 rounded-xl border border-white/30 hover:bg-white hover:text-[#246B5A] text-xs font-semibold text-white transition-colors cursor-pointer">
-                + Add to Requirement
-              </button>
-            </div>
-          </article>
-        `;
-      }).join('');
-    });
+          const article = document.createElement('article');
+          article.setAttribute('data-category', category);
+          article.className =
+            'gsap-card product-item min-w-[285px] sm:min-w-[310px] lg:min-w-0 snap-start flex flex-col justify-between';
 
-    // 2. About Counters (50+, 100%, 1200+) விவரங்களை Admin Panel-ல் இருந்து லைவ்வாக மாற்றுதல்
-    onSnapshot(doc(db, 'settings', 'general'), (snap) => {
+          const topDiv = document.createElement('div');
+
+          const boxOuter = document.createElement('div');
+          boxOuter.className = 'h-64 rounded-2xl bg-[#F4F5F4] p-4 flex flex-col justify-between mb-5';
+
+          const catBadge = document.createElement('span');
+          catBadge.className = `self-start px-3 py-1 rounded-full ${badgeBg} text-white text-[10px] font-bold uppercase tracking-wider`;
+          catBadge.textContent = category.toUpperCase();
+
+          const boxInner = document.createElement('div');
+          boxInner.className = `my-auto mx-auto w-40 bg-white rounded-xl shadow-sm border ${boxBorder} p-3.5 text-zinc-900`;
+
+          const brandTag = document.createElement('span');
+          brandTag.className = `inline-block px-2 py-0.5 rounded ${badgeBg} text-white text-[10px] font-bold`;
+          brandTag.textContent = 'Ozora';
+
+          const bTitle = document.createElement('div');
+          bTitle.className = 'font-display font-semibold text-base leading-tight mt-2';
+          bTitle.textContent = boxTitle;
+
+          const bSub = document.createElement('div');
+          bSub.className = `text-[9px] ${subColor} uppercase mt-1`;
+          bSub.textContent = boxSub;
+
+          const bQty = document.createElement('div');
+          bQty.className = `text-[10px] font-semibold ${qtyColor} mt-2`;
+          bQty.textContent = boxQty;
+
+          boxInner.append(brandTag, bTitle, bSub, bQty);
+          boxOuter.append(catBadge, boxInner);
+
+          const h3 = document.createElement('h3');
+          h3.className = 'font-display text-lg font-semibold text-white';
+          h3.textContent = title;
+
+          const pPack = document.createElement('p');
+          pPack.className = 'text-xs text-white/80 mt-1 mb-4';
+          pPack.textContent = pack;
+
+          topDiv.append(boxOuter, h3, pPack);
+
+          const actionsDiv = document.createElement('div');
+          actionsDiv.className = 'space-y-4';
+
+          const detailsBtn = document.createElement('button');
+          detailsBtn.type = 'button';
+          detailsBtn.className =
+            'inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-white border-b border-white/70 pb-1 hover:border-white cursor-pointer';
+          detailsBtn.innerHTML = '<span>VIEW DETAILS</span><span>&rarr;</span>';
+          detailsBtn.addEventListener('click', () => {
+            window.openProductModal?.(title, category.toUpperCase(), pack, description);
+          });
+
+          const addBtn = document.createElement('button');
+          addBtn.type = 'button';
+          addBtn.className =
+            'w-full py-3 px-4 rounded-xl border border-white/30 hover:bg-white hover:text-[#246B5A] text-xs font-semibold text-white transition-colors cursor-pointer';
+          addBtn.textContent = '+ Add to Requirement';
+          addBtn.addEventListener('click', () => {
+            window.addToRequirement?.(`${title} (${pack})`);
+          });
+
+          actionsDiv.append(detailsBtn, addBtn);
+          article.append(topDiv, actionsDiv);
+          productsGrid.append(article);
+        });
+
+        // Re-apply active category filter when live updates arrive
+        window.filterProducts?.(activeCategory);
+      },
+      (error) => {
+        console.error('Unable to load products from Firestore:', error);
+      }
+    );
+  }
+
+  const certificatesList = document.getElementById('certificates-list');
+  const certificatesLoadError = document.getElementById('certificates-load-error');
+  if (certificatesList) {
+    onSnapshot(
+      collection(db, 'certificates'),
+      (snap) => {
+        certificatesLoadError?.classList.add('hidden');
+        certificatesList.replaceChildren();
+
+        if (snap.empty) {
+          const emptyMessage = document.createElement('p');
+          emptyMessage.className = 'text-xs text-zinc-600 sm:col-span-2';
+          emptyMessage.textContent = 'No certificates are currently listed.';
+          certificatesList.append(emptyMessage);
+          return;
+        }
+
+        snap.docs.forEach((certificateDoc) => {
+          const certificate = certificateDoc.data();
+          const title = String(certificate.title || certificate.id || certificateDoc.id);
+          const description = String(certificate.description || '');
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-2xl bg-[#FAF9F6] border border-zinc-200';
+
+          const heading = document.createElement('div');
+          heading.className = 'font-bold text-[#246B5A]';
+          heading.textContent = `✓ ${title}`;
+          card.append(heading);
+
+          if (description) {
+            const detail = document.createElement('p');
+            detail.className = 'text-xs text-zinc-600 mt-1';
+            detail.textContent = description;
+            card.append(detail);
+          }
+
+          if (typeof certificate.fileUrl === 'string' && certificate.fileUrl) {
+            let pdfUrl;
+            try {
+              pdfUrl = new URL(certificate.fileUrl);
+            } catch (error) {
+              console.error(`Invalid PDF URL for certificate "${title}".`, error);
+            }
+
+            if (pdfUrl && pdfUrl.protocol === 'https:') {
+              const pdfLink = document.createElement('a');
+              pdfLink.href = pdfUrl.href;
+              pdfLink.target = '_blank';
+              pdfLink.rel = 'noopener noreferrer';
+              pdfLink.className = 'inline-flex mt-3 text-xs font-semibold text-[#246B5A] hover:underline';
+              pdfLink.textContent = 'View certificate PDF';
+              card.append(pdfLink);
+            }
+          }
+
+          certificatesList.append(card);
+        });
+      },
+      (error) => {
+        console.error('Unable to load certificates from Firestore:', error);
+        if (certificatesLoadError) {
+          certificatesLoadError.textContent = 'Certificates could not be loaded. Please try again later.';
+          certificatesLoadError.classList.remove('hidden');
+        }
+      }
+    );
+  }
+
+  onSnapshot(
+    doc(db, 'settings', 'general'),
+    (snap) => {
       if (!snap.exists()) return;
       const d = snap.data();
-      const counters = document.querySelectorAll('.gsap-counter');
       const values = [d.formulations, d.labTested, d.clinics];
-      counters.forEach((el, idx) => {
-        if (values[idx] !== undefined) {
-          const suffix = el.getAttribute('data-suffix') || '';
-          el.setAttribute('data-target', values[idx]);
-          el.textContent = Number(values[idx]).toLocaleString() + suffix;
-        }
-      });
-    });
+      window.updateAboutCounterTargets?.(values);
+    },
+    (error) => {
+      console.error('Unable to load About counter values:', error);
+    }
+  );
 
-    // 3. Contact Form தகவல்களை சேமித்த பிறகே Form-ஐ Reset செய்தல்
-    document.getElementById('contact-form')?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const form = e.target;
+  document.getElementById('contact-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+
+    try {
       await addDoc(collection(db, 'enquiries'), {
         source: 'Contact Form',
-        name: document.getElementById('sender-name').value.trim(),
-        contact: document.getElementById('sender-email').value.trim(),
-        queryType: document.getElementById('query-type').value,
-        message: document.getElementById('query-message').value.trim(),
+        name: document.getElementById('sender-name')?.value.trim() || '',
+        contact: document.getElementById('sender-email')?.value.trim() || '',
+        queryType: document.getElementById('query-type')?.value || '',
+        message: document.getElementById('query-message')?.value.trim() || '',
         status: 'New',
         createdAt: serverTimestamp(),
       });
       document.getElementById('query-success')?.classList.remove('hidden');
       form.reset();
-    });
+    } catch (error) {
+      console.error('Failed to submit contact form:', error);
+      alert('Could not send your message. Please try again.');
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  });
 
-    // 4. Requirement Modal தகவல்களை சேமித்த பிறகே Form-ஐ Reset செய்தல்
-    document.getElementById('req-form')?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const form = e.target;
-      const inputs = form.querySelectorAll('input');
+  document.getElementById('req-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const inputs = form.querySelectorAll('input');
+    if (submitBtn) submitBtn.disabled = true;
+
+    try {
       await addDoc(collection(db, 'enquiries'), {
         source: 'Requirement List',
         name: inputs[0]?.value.trim() || '',
         contact: inputs[1]?.value.trim() || '',
         queryType: 'Product Requirement List',
-        message: document.getElementById('req-message-box').value.trim(),
+        message: document.getElementById('req-message-box')?.value.trim() || '',
         status: 'New',
         createdAt: serverTimestamp(),
       });
       document.getElementById('modal-sent')?.classList.remove('hidden');
+      reqList.length = 0;
+      syncReqUI();
       form.reset();
-    });
+    } catch (error) {
+      console.error('Failed to submit requirement list:', error);
+      alert('Could not send your requirement list. Please try again.');
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  });
+</script>
   </script>
+
+  <script src="script.js" type="module"></script>
 
 </body>
 
