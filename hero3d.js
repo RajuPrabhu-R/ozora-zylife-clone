@@ -749,7 +749,6 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { gsap, reduced } from './constants/motion.js';
-import heroModelUrl from './models/HeroModel.glb?url';
 
 const isMobile = () => window.innerWidth <= 900;
 
@@ -1017,7 +1016,7 @@ export function createHero(canvas, hero, extS, onReady) {
 
   const loader = new GLTFLoader();
   loader.load(
-    heroModelUrl,
+    './assets/scene (3).glb',
     (gltf) => {
       const model = gltf.scene;
       const meshBox = new THREE.Box3();
