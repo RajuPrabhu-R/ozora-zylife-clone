@@ -748,7 +748,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { gsap, reduced } from './constants/motion.js';
+import { gsap, reduced } from './motion.js';
 
 const isMobile = () => window.innerWidth <= 900;
 
