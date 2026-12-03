@@ -956,7 +956,7 @@ export function createHero(canvas, hero, extS) {
   const stage = new THREE.Group();
   scene.add(rig, stage);
 
-  const GREEN = new THREE.Color('#6a6e6d'); //#277161
+  const GREEN = new THREE.Color('#100'); //#277161
   const ORANGE = new THREE.Color('#6b6967'); //#f38021
   const WHITE = new THREE.Color('#ffffff');
 
