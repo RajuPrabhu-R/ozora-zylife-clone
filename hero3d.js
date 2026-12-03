@@ -956,9 +956,9 @@ export function createHero(canvas, hero, extS) {
   const stage = new THREE.Group();
   scene.add(rig, stage);
 
-  const GREEN = new THREE.Color('#ff0000'); //#277161
-  const ORANGE = new THREE.Color('#ff4d00'); //#f38021
-  const WHITE = new THREE.Color('#ffffff');
+  const GREEN = new THREE.Color('#277161'); //#277161
+  const ORANGE = new THREE.Color('#f38021'); //#f38021
+  const WHITE = new THREE.Color('#ff0000');
 
   /* ---------------- Three-Point Studio Lighting ---------------- */
   const key = new THREE.DirectionalLight('#ffffff', 1.6);
