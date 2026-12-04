@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { gsap, reduced } from './motion.js';
+import { gsap, reduced } from './constants/motion.js';
+import heroModelUrl from './models/HeroModel.glb?url';
 
 const isMobile = () => window.innerWidth <= 900;
 
@@ -269,7 +270,7 @@ export function createHero(canvas, hero, extS, onReady) {
 
   const loader = new GLTFLoader();
   loader.load(
-    './assets/scene (3).glb',
+    heroModelUrl,
     (gltf) => {
       const model = gltf.scene;
       const meshBox = new THREE.Box3();
@@ -437,7 +438,7 @@ export function createHero(canvas, hero, extS, onReady) {
     cap.add(mesh);
   }
 
-  /* ---------------- React Logo Atomic Ring Coordinates ---------------- */
+  /* ---------------- Cellular Core & Orbital Rings Coordinates ---------------- */
   const inside = new Array(N);
   const burst = new Array(N);
   const helix = [];
@@ -446,62 +447,47 @@ export function createHero(canvas, hero, extS, onReady) {
   const helixScl = [];
   const helixTint = [];
 
-  const coreCount = Math.floor(N * 0.18); // நடுவுல இருக்குற சின்ன வட்டமான கரு (18%)
-  const ringTotal = N - coreCount;        // மீதி 82% துகள்கள் 3 React வளையங்கள்
+  const coreCount = Math.floor(N * 0.65);
+  const ringCount = N - coreCount;
 
-  // 1. நடுவுல இருக்குற சின்ன வட்டமான கரு (React Center Dot)
   const goldenRatio = (1 + Math.sqrt(5)) / 2;
-  const coreRadius = 0.42;
+  const coreRadius = 1.15;
 
   for (let i = 0; i < coreCount; i++) {
     const theta = (2 * Math.PI * i) / goldenRatio;
     const phi = Math.acos(1 - (2 * (i + 0.5)) / coreCount);
-    const r = coreRadius * (0.45 + 0.55 * hash(i * 3.1));
+    const r = coreRadius * (0.85 + 0.2 * hash(i * 3.1));
 
     const p = new THREE.Vector3(
       r * Math.sin(phi) * Math.cos(theta),
       r * Math.cos(phi),
-      r * Math.sin(phi) * Math.sin(theta) * 0.5
+      r * Math.sin(phi) * Math.sin(theta)
     );
 
     helix.push(p);
-    helixTint.push(i % 2 === 0 ? ORANGE : GREEN);
-    helixScl.push(1.25 + 0.3 * hash(i * 1.7));
+    helixTint.push(i % 4 === 0 ? ORANGE : i % 2 === 0 ? GREEN : WHITE);
+    helixScl.push(1.1 + 0.35 * hash(i * 1.7));
   }
 
-  // 2. React லோகோ மாதிரி 0°, +60°, -60° கோணத்துல வெட்டும் 3 நீள்வட்ட வளையங்கள் (X-Y Plane)
-  const reactAngles = [0, Math.PI / 3, -Math.PI / 3];
-  const ringColors = [GREEN, ORANGE, GREEN];
+  for (let i = 0; i < ringCount; i++) {
+    const isRingTwo = i % 2 === 0;
+    const angle = (i / ringCount) * Math.PI * 2;
+    const ringRadius = isRingTwo ? 1.85 : 2.15;
+    const spread = (hash(i * 5.3) - 0.5) * 0.14;
 
-  for (let i = 0; i < ringTotal; i++) {
-    const ringIdx = i % 3;
-    const idxInRing = Math.floor(i / 3);
-    const countInRing = Math.ceil(ringTotal / 3);
-
-    const t = (idxInRing / countInRing) * Math.PI * 2;
-    const radiusX = 2.25; // நீள்வட்ட அகலம்
-    const radiusY = 0.85; // நீள்வட்ட உயரம் (React லோகோ விகிதம்)
-    const spread = (hash(i * 5.3) - 0.5) * 0.06;
-
-    // முதல்ல X-Y தளத்துல கிடைமட்ட நீள்வட்டம் உருவாக்குறோம்
     const p = new THREE.Vector3(
-      Math.cos(t) * (radiusX + spread),
-      Math.sin(t) * (radiusY + spread),
-      (hash(i * 9.1) - 0.5) * 0.14
+      Math.cos(angle) * (ringRadius + spread),
+      spread * 0.8,
+      Math.sin(angle) * (ringRadius + spread)
     );
 
-    // அப்புறம் Z அச்சுல 0°, +60°, -60° சுத்துறோம் (அச்சு அசல் React லோகோ!)
-    p.applyAxisAngle(new THREE.Vector3(0, 0, 1), reactAngles[ringIdx]);
-
-    // 3D ஆழம் தெரிய லேசா சாய்க்குறோம்
-    p.applyEuler(new THREE.Euler(-0.22, 0.25, 0));
+    p.applyEuler(new THREE.Euler(isRingTwo ? 0.55 : -0.45, 0, isRingTwo ? 0.35 : -0.35));
 
     helix.push(p);
-    helixTint.push(idxInRing % 9 === 0 ? WHITE : ringColors[ringIdx]);
-    helixScl.push(idxInRing % 9 === 0 ? 1.55 : 1.12);
+    helixTint.push(isRingTwo ? ORANGE : GREEN);
+    helixScl.push(1.25);
   }
 
-  // 3. Initial inside & burst positions
   for (let i = 0; i < N; i++) {
     const r = Math.sqrt(Math.random()) * 0.55;
     const a = Math.random() * Math.PI * 2;
@@ -676,18 +662,17 @@ export function createHero(canvas, hero, extS, onReady) {
       p.planes[1].constant = -p.planes[1].normal.dot(worldPos);
     }
 
-    // Particles burst & morph into the React Logo Atomic Structure
+    // Particles burst & morph into Cellular Core + Orbital Rings
     const granular = activeBurst > 0.001 || S.helix > 0.001;
     grains.visible = granular;
     tabs.visible = granular;
 
     if (granular) {
-      helixSpin += dt * (0.25 + S.helix * 0.35);
-      // React லோகோ வடிவம் சிதையாம Z அச்சுல (கேமராவுக்கு நேரா) மெதுவா சுழலும்
+      helixSpin += dt * (0.22 + S.helix * 0.35);
       const cs = Math.cos(helixSpin * S.helix);
       const sn = Math.sin(helixSpin * S.helix);
       const popScale = clamp01(activeBurst * 3.5);
-      const pulse = 1 + Math.sin(time * 2.2) * 0.035 * S.helix;
+      const pulse = 1 + Math.sin(time * 2.2) * 0.04 * S.helix;
 
       worldCursor.set(mouseNDC.x * 3.2 - S.shiftX, mouseNDC.y * 2.2 - S.shiftY, 0);
 
@@ -708,11 +693,10 @@ export function createHero(canvas, hero, extS, onReady) {
         }
 
         tmp.copy(helix[i]).multiplyScalar(pulse);
-        // Z-axis 2D spin so the 3 React rings remain clearly visible from the front
-        const hx = tmp.x * cs - tmp.y * sn;
-        const hy = tmp.x * sn + tmp.y * cs;
+        const hx = tmp.x * cs - tmp.z * sn;
+        const hz = tmp.x * sn + tmp.z * cs;
         tmp.x = hx;
-        tmp.y = hy;
+        tmp.z = hz;
         v.lerp(tmp, h);
 
         const s = Math.max(0.0001, popScale * (scl[i] * (1 - h) + helixScl[i] * h));
