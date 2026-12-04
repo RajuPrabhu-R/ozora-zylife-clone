@@ -1,8 +1,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { gsap, reduced } from './constants/motion.js';
-import heroModelUrl from './models/HeroModel.glb?url';
+import { gsap, reduced } from '/motion.js';
 
 const isMobile = () => window.innerWidth <= 900;
 
@@ -159,7 +158,7 @@ const makeHeroState = () => ({
 });
 
 function fallbackHero(extS) {
-  return { S: extS || makeHeroState(), destroy() {} };
+  return { S: extS || makeHeroState(), destroy() { } };
 }
 
 export function createHero(canvas, hero, extS, onReady) {
@@ -216,8 +215,8 @@ export function createHero(canvas, hero, extS, onReady) {
   scene.add(rig, stage);
 
   const GREEN = new THREE.Color('#277161');
-  const ORANGE = new THREE.Color('#f38021');
-  const WHITE = new THREE.Color('#ffffff');
+  const ORANGE = new THREE.Color('#e96f0b');
+  const WHITE = new THREE.Color('#ff0000');
 
   /* ---------------- Three-Point Studio Lighting ---------------- */
   const key = new THREE.DirectionalLight('#ffffff', 1.6);
@@ -270,7 +269,7 @@ export function createHero(canvas, hero, extS, onReady) {
 
   const loader = new GLTFLoader();
   loader.load(
-    heroModelUrl,
+    '../assets/scene (3).glb',
     (gltf) => {
       const model = gltf.scene;
       const meshBox = new THREE.Box3();
